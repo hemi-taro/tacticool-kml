@@ -14,26 +14,39 @@
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body { margin: 0; background: #eef1f4; color: #17202a; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #152536; color: white; padding: calc(8px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); }
-    .header-title { min-width: 0; display: flex; align-items: baseline; gap: 9px; white-space: nowrap; overflow: hidden; }
+    header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #152536; color: white; padding: calc(8px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); }
+    .header-title { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 9px; white-space: nowrap; overflow: hidden; }
     header h1 { flex: 0 0 auto; font-size: 1.1rem; margin: 0; }
     header p { min-width: 0; margin: 0; color: #cbd5df; font-size: .72rem; overflow: hidden; text-overflow: ellipsis; }
     #update-app { flex: 0 0 auto; width: 34px; min-height: 34px; padding: 0; border: 1px solid #ffffff55; border-radius: 50%; background: #ffffff18; font-size: 1.25rem; line-height: 1; }
+    #settings-toggle { flex: 0 0 auto; width: 34px; min-height: 34px; padding: 7px; border: 1px solid #ffffff55; background: #ffffff18; color: white; }
+    #settings-toggle svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #settings-panel { position: absolute; top: calc(100% + 6px); right: max(10px, env(safe-area-inset-right)); width: min(380px, calc(100vw - 20px)); max-height: calc(100dvh - 70px); overflow-y: auto; color: #17202a; box-shadow: 0 5px 18px #0003; }
+    #settings-panel .settings-grid { grid-template-columns: minmax(0, 1fr); }
+    .offline-build-notice { flex: 0 1 auto; min-width: 0; font-size: .72rem; text-align: right; overflow-wrap: anywhere; }
     main { padding: 14px; }
     #workspace-layout { display: grid; gap: 14px; }
     #input-pane { display: grid; gap: 14px; min-width: 0; container-type: inline-size; }
     #workspace-layout.input-hidden { grid-template-columns: minmax(0, 1fr); }
     #workspace-layout.input-hidden #input-pane, #workspace-layout.input-hidden #workspace-divider { display: none; }
-    #preview-pane { min-width: 0; }
+    #preview-pane { position: relative; min-width: 0; }
+    #toggle-input-pane { position: absolute; z-index: 8; top: 180px; left: 0; width: 29px; min-height: 74px; padding: 8px 3px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px; border: 1px solid #aeb9c4; border-left: 0; border-radius: 0 5px 5px 0; background: #52616f; color: #fff; font-size: 12px; line-height: 1; writing-mode: vertical-rl; }
+    #toggle-input-pane::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 44px; }
+    #toggle-input-pane[hidden] { display: none; }
+    #toggle-input-pane:hover, #toggle-input-pane:focus-visible { background: #35495a; }
     .preview-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; padding: 0; overflow: hidden; }
-    .preview-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #d7dde3; }
-    .preview-toolbar h2 { margin: 0; }
-    .preview-zoom-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
-    .preview-zoom-controls button { min-width: 40px; min-height: 40px; padding: 0 10px; background: #52616f; }
+    .preview-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; border-bottom: 1px solid #d7dde3; }
+    .preview-toolbar h2 { margin: 0; flex: 0 0 auto; }
+    .preview-zoom-controls { display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: flex-start; gap: 6px; flex-wrap: wrap; }
+    .preview-capture-control { position: relative; flex: 0 0 auto; display: flex; align-items: center; }
+    #preview-message { position: absolute; z-index: 10; top: calc(100% + 5px); right: 0; min-height: 0; margin: 0; width: max-content; max-width: 240px; padding: 6px 9px; border: 1px solid #d7dde3; border-radius: 4px; background: #fff; box-shadow: 0 2px 6px #0002; color: #a12828; pointer-events: none; }
+    #preview-message.success { color: #294a3c; }
+    #preview-message:empty { display: none; }
+    .preview-zoom-controls button { min-width: 40px; height: 42px; min-height: 42px; padding: 0 10px; background: #52616f; }
     .preview-rotation-controls { display: flex; align-items: center; gap: 5px; }
-    .preview-snap-control { flex: 0 0 auto; min-width: 82px; padding: 0 8px; border: 1px solid #aeb9c4; border-radius: 6px; background: #fff; color: #3d4b59; white-space: nowrap; }
+    .preview-snap-control { flex: 0 0 auto; align-self: center; height: 42px; min-width: 82px; padding: 0 8px; border: 1px solid #aeb9c4; border-radius: 6px; background: #fff; color: #3d4b59; white-space: nowrap; }
     #preview-compass { width: 42px; min-width: 42px; padding: 0; border-radius: 50%; }
-    #preview-bearing { width: 6.5ch; min-height: 40px; padding: 6px; }
+    #preview-bearing { width: 6.5ch; height: 42px; min-height: 42px; padding: 6px; }
     #preview-bearing-apply { min-width: 40px; padding: 0 8px; touch-action: none; }
     #preview-bearing-arrow { display: inline-block; transform-origin: center; }
     #preview-rotation-indicator { position: absolute; z-index: 5; width: 112px; height: 112px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -42,9 +55,18 @@
     .preview-rose { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: center; filter: drop-shadow(0 1px 2px #fff) drop-shadow(0 1px 3px #0004); }
     .preview-rose-line { fill: none; stroke: #261817; stroke-width: 5; stroke-linecap: square; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
     .preview-rose-label { fill: #261817; font: 800 34px Arial, sans-serif; text-anchor: middle; dominant-baseline: middle; }
-    .preview-camera-control { position: relative; }
-    .preview-camera-menu { position: absolute; z-index: 8; top: calc(100% + 6px); right: 0; display: grid; gap: 5px; min-width: 124px; padding: 6px; border: 1px solid #aeb9c4; border-radius: 7px; background: white; box-shadow: 0 4px 14px #0003; }
-    .preview-camera-menu button { white-space: nowrap; }
+    #preview-camera svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .capture-overlay { position: absolute; inset: 0; z-index: 20; overflow: hidden; cursor: crosshair; touch-action: none; background: #0006; }
+    .capture-overlay.has-selection { background: transparent; }
+    .capture-selection { position: absolute; box-sizing: border-box; border: 2px solid #1687db; box-shadow: 0 0 0 9999px #0006; pointer-events: none; }
+    .capture-guide { position: absolute; inset: 0; pointer-events: none; }
+    .capture-guide::before, .capture-guide::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 1px #152536; }
+    .capture-guide::before { left: 0; right: 0; top: var(--guide-y); height: 1px; }
+    .capture-guide::after { top: 0; bottom: 0; left: var(--guide-x); width: 1px; }
+    .capture-actions { position: absolute; z-index: 21; display: flex; gap: 4px; padding: 4px; border-radius: 5px; background: #152536; }
+    .capture-actions button { min-height: 34px; padding: 5px 9px; white-space: nowrap; font-size: .8rem; }
+    .capture-status { align-self: center; padding: 0 4px; color: white; font-size: .8rem; white-space: nowrap; }
+    .capture-all-actions { top: 8px; left: 8px; }
     #workspace-divider { display: none; }
     section { background: white; border: 1px solid #d7dde3; border-radius: 9px; padding: 14px; }
     h2 { margin: 0 0 12px; font-size: 1rem; }
@@ -76,6 +98,7 @@
     .object-list-jump { flex: 0 0 auto; min-width: 42px; padding: 9px 12px; }
     .message { min-height: 1.3em; margin: 9px 0 0; font-size: .85rem; color: #a12828; }
     .summary { min-width: 0; margin: 10px 0 0; font-size: .86rem; color: #425466; overflow-wrap: anywhere; }
+    #bull-summary:empty, #bull-message:empty { display: none; }
     #object-list-section { position: relative; padding-bottom: 62px; }
     #object-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     #object-list li { min-width: 0; display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid #d8dee4; border-radius: 6px; overflow: hidden; }
@@ -109,6 +132,8 @@
     #preview-coordinate-popups { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
     .preview-coordinate-popup { position: absolute; display: flex; gap: 4px; max-width: 320px; padding: 6px; border: 1px solid #8b98a5; border-radius: 7px; background: #152536; color: white; box-shadow: 0 3px 12px #0004; font-size: .82rem; pointer-events: auto; touch-action: none; cursor: grab; }
     .preview-coordinate-popup button { margin: 0; }
+    .preview-coordinate-popup .preview-popup-action { width: 30px; min-width: 30px; padding: 5px; display: inline-flex; align-items: center; justify-content: center; }
+    .preview-popup-action svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     #preview-context-cross-layer { pointer-events: none; }
     .preview-context-cross { stroke: #d32f2f; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
     .preview-context-hit { fill: transparent; stroke: transparent; pointer-events: all; cursor: grab; }
@@ -126,12 +151,19 @@
     .preview-ruler-start { fill: #d32f2f; stroke: #fff; vector-effect: non-scaling-stroke; }
     .preview-grid-line { stroke: #8ea1b2; stroke-width: 0.6; stroke-opacity: 0.28; vector-effect: non-scaling-stroke; pointer-events: none; }
     .preview-grid-label { fill: #52616f; stroke: #fff; paint-order: stroke; font-family: system-ui, sans-serif; font-weight: 700; pointer-events: none; }
+    .preview-scale-label { fill: #253d4f; stroke: #fff; stroke-linejoin: round; paint-order: stroke; font-family: system-ui, sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .preview-radius-label { pointer-events: auto; cursor: grab; touch-action: none; }
     .preview-gsi-range { fill: none; stroke: #d32f2f; stroke-width: 1.2; stroke-opacity: 0.45; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; pointer-events: none; }
     #preview-scale-bar { position: absolute; right: 14px; bottom: 24px; z-index: 2; display: grid; gap: 3px; justify-items: start; padding: 4px 6px; border-radius: 5px; background: #ffffffcc; color: #152536; font-size: .72rem; font-weight: 700; pointer-events: auto; touch-action: none; cursor: grab; user-select: none; text-shadow: 0 1px 2px #fff; }
+    #preview-scale-bar[hidden] { display: none; }
     #preview-scale-bar .scale-line { height: 5px; border-left: 2px solid #152536; border-right: 2px solid #152536; border-bottom: 2px solid #152536; background: #ffffff99; }
     .coastline-preview { fill: none; stroke: #aeb8c2; stroke-width: 0.7; vector-effect: non-scaling-stroke; }
-    .section-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .section-toolbar { display: grid; gap: 8px; margin-bottom: 12px; }
     .section-toolbar h2 { margin: 0; }
+    .object-toolbar-main, .object-toolbar-views { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .object-toolbar-main h2 { flex: 1 1 auto; white-space: nowrap; }
+    #import-geometry { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    #import-geometry svg, #kml-line-width-clear-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .format-toggle { display: flex; border: 1px solid #aeb9c4; border-radius: 7px; overflow: hidden; }
     .format-toggle button { min-height: 42px; border-radius: 0; background: white; color: #364553; padding: 8px 14px; }
     .format-toggle button.active { background: #1769aa; color: white; }
@@ -176,7 +208,7 @@
     .object-name-edit { width: min(540px, 100%); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 6px; }
     .object-name-edit label { width: auto; min-width: 0; max-width: none; }
     .object-name-edit button { flex: 0 0 auto; width: auto; }
-    .object-lock-control { min-height: 24px; justify-self: start; align-self: start; padding: 0 2px; white-space: nowrap; }
+    .object-lock-control { container-type: normal; flex: 0 0 auto; min-height: 24px; justify-self: start; align-self: start; padding: 0 2px; white-space: nowrap; }
     .object-style-row { min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .object-style-row strong { color: #3d4b59; font-size: .78rem; font-weight: 650; white-space: nowrap; }
     .object-line-width-edit { min-width: 0; display: grid; grid-template-columns: auto 5ch auto; align-items: end; justify-content: start; gap: 5px; }
@@ -185,11 +217,14 @@
     .object-line-width-edit::before { content: "KML width"; grid-column: 1 / -1; color: #3d4b59; font-size: .78rem; font-weight: 650; }
     .object-actions-row { min-width: 0; display: flex; flex-wrap: wrap; align-items: end; justify-content: start; gap: 6px; }
     .object-details .summary { margin-top: 5px; }
-    .export-width-row { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 8ch) auto; align-items: end; justify-content: start; gap: 5px; }
-    .export-width-row label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
-    .export-width-row label { white-space: nowrap; }
-    .export-width-row input { min-width: 0; text-align: center; }
-    .export-width-actions { align-items: end; }
+    .export-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+    .export-width-control { min-width: 0; display: grid; gap: 4px; }
+    .export-width-control > label { display: block; white-space: nowrap; }
+    .export-width-row { display: flex; align-items: center; gap: 4px; }
+    .export-width-row input { width: 42px; min-width: 0; padding: 5px; text-align: center; }
+    .export-width-row button { width: 34px; min-width: 34px; min-height: 42px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .export-width-actions { align-items: center; gap: 6px; }
+    .export-width-actions button { min-height: 38px; padding: 7px 10px; }
     .preview-snap-marker { fill: none; stroke: #ff9800; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
     .custom-offset-tool { flex: 1 1 100%; display: grid; gap: 7px; padding-top: 8px; border-top: 1px solid #d8dee4; }
     .custom-offset-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -227,15 +262,14 @@
       #input-pane { overflow-y: auto; padding-right: 12px; align-content: start; }
       #workspace-divider { display: block; cursor: col-resize; touch-action: none; margin: 0 1px; border-radius: 6px; background: #c8d0d7; }
       #workspace-divider:hover, #workspace-divider.dragging { background: #52616f; }
-      #preview-pane { padding-left: 12px; min-height: 0; }
+      #preview-pane { min-height: 0; }
       .preview-panel { height: 100%; }
       .preview { height: 100%; min-height: 0; }
       footer { padding: 10px 4px 4px; }
     }
     @media (max-width: 680px) {
       .preview-toolbar { align-items: flex-start; flex-wrap: wrap; }
-      .preview-toolbar h2 { flex: 0 0 100%; }
-      .preview-zoom-controls { width: 100%; justify-content: flex-start; }
+      .preview-zoom-controls { justify-content: flex-start; }
       .grid { grid-template-columns: 1fr; }
       .compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #bull-spider-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -275,26 +309,27 @@
       #input-pane .compact-grid .check { white-space: nowrap; }
       #input-pane .add-with-name { flex-wrap: wrap; }
       #input-pane .add-with-name label { flex: 1 1 100%; order: 1; }
-      #input-pane .section-toolbar { justify-content: flex-start; }
-      #input-pane .section-toolbar h2 { flex: 1; }
       #input-pane .settings-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @container (max-width: 360px) {
+      #import-geometry .import-text { display: none; }
+      #import-geometry { min-width: 42px; justify-content: center; padding: 8px; }
     }
     @container (max-width: 340px) {
       #input-pane .compact-grid,
       #input-pane #bull-spider-settings { grid-template-columns: minmax(0, 1fr); }
       #input-pane .add-with-name button[type="submit"] { flex: 1 1 auto; }
+      #input-pane .export-fields { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-title"><h1>Tacticool KML <span id="app-version"></span></h1><p>Offline Bullseye geometry and KML / GeoJSON export</p></div>
+    <div class="header-title"><h1>Tacticool KML <span id="app-version"></span></h1><p>Offline Tactical KML Editor</p></div>
+    <button id="settings-toggle" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path><circle cx="12" cy="12" r="7"></circle></svg></button>
     <button id="update-app" type="button" aria-label="Check for Updates / Clear Cache" title="Check for Updates / Clear Cache">↻</button>
-  </header>
-  <main id="workspace-layout">
-    <div id="input-pane">
-    <section>
-      <h2>Settings</h2>
+    <section id="settings-panel" role="dialog" aria-labelledby="settings-title" tabindex="-1" hidden>
+      <h2 id="settings-title">Settings</h2>
       <div class="grid settings-grid">
         <label>Magnetic variation mode<select id="bull-magvar-mode"><option value="gsi2020">Auto (Japan GSI 2020.0)</option><option value="auto">Auto (WMM2025)</option><option value="manual">Manual</option><option value="none">None (True)</option></select></label>
         <label id="bull-magvar-manual" hidden>Manual magnetic variation (E + / W -)<input id="bull-magvar" type="text" inputmode="decimal" value="0"></label>
@@ -316,9 +351,19 @@
           <span id="coordinate-resolution" class="setting-label"></span>
           <span class="setting-label">Mission Line, Box, and Custom vertices</span>
         </div>
+        <div class="setting-row">
+          <span class="setting-label">Label density</span>
+          <div id="label-density" class="format-toggle" aria-label="Label density">
+            <button type="button" data-density="auto" class="active" aria-pressed="true">Auto</button>
+            <button type="button" data-density="all" aria-pressed="false">All</button>
+            <button type="button" data-density="off" aria-pressed="false">Off</button>
+          </div>
+        </div>
       </div>
     </section>
-
+  </header>
+  <main id="workspace-layout">
+    <div id="input-pane">
     <section>
       <h2>Bullseye</h2>
       <div class="grid">
@@ -488,9 +533,13 @@
 
     <section id="object-list-section">
       <div class="section-toolbar">
-        <div class="actions" style="margin-top:0"><button id="import-geometry" class="secondary" type="button">Import Geometry</button><input id="import-geometry-file" type="file" hidden></div>
-        <h2>Object List</h2>
-        <div class="actions" style="margin-top:0">
+        <div class="object-toolbar-main">
+          <h2>Object List</h2>
+          <button id="import-geometry" class="secondary" type="button" title="Import Geometry" aria-label="Import Geometry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg><span class="import-text">Import</span></button><input id="import-geometry-file" type="file" hidden>
+          <button id="undo-object-delete" type="button" class="secondary" aria-label="Undo object deletion" title="Undo object deletion" disabled>&#8630;</button>
+          <button id="clear-all" class="danger" type="button">Clear All</button>
+        </div>
+        <div class="object-toolbar-views">
           <div id="coordinate-format" class="format-toggle" aria-label="Coordinate display format">
             <button type="button" data-format="dd">DD</button>
             <button type="button" data-format="ddm" class="active">DDM</button>
@@ -505,8 +554,6 @@
           </div>
           <label id="object-table-columns-row" class="object-table-columns" hidden>Columns<select id="object-table-columns"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
           <button id="object-table-cancel" type="button" class="secondary" hidden>Done</button>
-          <button id="undo-object-delete" type="button" class="secondary" aria-label="Undo object deletion" title="Undo object deletion" disabled>&#8630;</button>
-          <button id="clear-all" class="danger" type="button">Clear All</button>
         </div>
       </div>
       <ul id="object-list"></ul>
@@ -516,11 +563,11 @@
 
     <section id="export-section">
       <h2>Export</h2>
-      <div class="grid">
+      <div class="export-fields">
         <label>Document name<textarea id="document-name" class="name-field" rows="1" placeholder="YYYY-MM-DD-HHMM" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="true"></textarea></label>
-        <div class="export-width-row"><button id="kml-line-width-minus" type="button" class="secondary small" aria-label="Decrease KML line width">−</button><label>KML line width<input id="kml-line-width" type="text" inputmode="decimal" placeholder="4"></label><button id="kml-line-width-plus" type="button" class="secondary small" aria-label="Increase KML line width">＋</button></div>
+        <div class="export-width-control"><label for="kml-line-width">KML line width</label><div class="export-width-row"><button id="kml-line-width-minus" type="button" class="secondary small" aria-label="Decrease KML line width">−</button><input id="kml-line-width" type="text" inputmode="decimal" placeholder="4"><button id="kml-line-width-plus" type="button" class="secondary small" aria-label="Increase KML line width">＋</button><button id="kml-line-width-clear-all" type="button" class="secondary small" aria-label="Clear object-specific widths" title="Clear object-specific widths"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button></div></div>
       </div>
-      <div class="actions export-width-actions"><button id="export-kml" type="button">Export KML</button><button id="export-json" type="button" class="secondary">GeoJSON</button><button id="export-flightnav" type="button" class="secondary">CSV</button><button id="kml-line-width-clear-all" type="button" class="secondary">Clear object widths</button></div>
+      <div class="actions export-width-actions"><button id="export-kml" type="button">KML</button><button id="export-json" type="button" class="secondary">GeoJSON</button><button id="export-flightnav" type="button" class="secondary">CSV</button></div>
       <p id="export-message" class="message"></p>
     </section>
 
@@ -536,11 +583,11 @@
     </div>
     <div id="workspace-divider" role="separator" aria-label="Resize input and preview panes" aria-orientation="vertical" tabindex="0"></div>
     <aside id="preview-pane">
+      <button id="toggle-input-pane" type="button" aria-controls="input-pane" aria-expanded="true" aria-label="Hide controls" title="Hide controls"><span id="toggle-input-arrow" aria-hidden="true">&#9664;</span><span id="toggle-input-label">Hide</span></button>
       <section class="preview-panel">
         <div class="preview-toolbar">
           <h2>Preview</h2>
           <div class="preview-zoom-controls">
-            <button id="toggle-input-pane" type="button" class="secondary" aria-label="Hide controls" title="Hide controls">&#9776;</button>
             <div class="preview-rotation-controls">
               <button id="preview-compass" type="button" class="secondary" aria-label="Reset Preview to North Up">N</button>
               <input id="preview-bearing" type="text" inputmode="decimal" placeholder="BRG" aria-label="Preview top bearing">
@@ -549,16 +596,9 @@
             <label class="check preview-snap-control"><input id="preview-snap" type="checkbox" checked> Snap</label>
              <button id="preview-to-custom" type="button" class="secondary" aria-label="Copy preview measure route to Custom">To Custom</button>
              <button id="preview-clear-measure" type="button" aria-label="Clear preview measure route">Clear</button>
-             <div class="preview-camera-control">
-               <button id="preview-camera" type="button" class="secondary" aria-label="Preview PNG options" aria-expanded="false">PNG</button>
-               <div id="preview-camera-menu" class="preview-camera-menu" hidden>
-                 <button id="preview-copy-png" type="button" class="secondary">Copy PNG</button>
-                 <button id="preview-save-png" type="button" class="secondary">Save PNG</button>
-               </div>
-             </div>
+             <div class="preview-capture-control"><button id="preview-camera" type="button" class="secondary" aria-label="Capture PNG" title="Capture PNG" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v13a3 3 0 0 0 3 3h13M2 6h13a3 3 0 0 1 3 3v13M4 20 20 4"/></svg></button><span id="preview-message" class="message" role="status"></span></div>
             <button id="preview-zoom-reset" type="button" aria-label="Reset preview zoom">&#8962;</button>
           </div>
-          <span id="preview-message" class="message" role="status"></span>
         </div>
         <div id="preview-stage" class="preview-stage">
           <div id="preview-position-readout" class="preview-position-readout" hidden></div>
@@ -567,6 +607,9 @@
           <div id="preview-scale-bar" aria-hidden="true"><div class="scale-line"></div><div class="scale-label"></div></div>
           <div id="preview-rotation-indicator" hidden aria-label="Preview rotation compass"><svg id="preview-rotation-rose" class="preview-rose" viewBox="0 0 120 140" aria-hidden="true"><path class="preview-rose-line" d="M60 38 V132 M18 86 H102 M18 86 L60 38"></path><text class="preview-rose-label" x="60" y="16">N</text></svg></div>
           <div id="preview-coordinate-popups" aria-label="Preview coordinates"></div>
+          <div id="capture-overlay" class="capture-overlay" hidden><div id="capture-guide" class="capture-guide" hidden></div><div id="capture-selection" class="capture-selection" hidden></div></div>
+          <div id="capture-all-actions" class="capture-actions capture-all-actions" hidden><button id="preview-copy-png" type="button" class="secondary">Copy all</button><button id="preview-save-png" type="button" class="secondary">Save all</button><button id="capture-cancel-all" type="button" class="secondary">Cancel</button></div>
+          <div id="capture-selection-actions" class="capture-actions" hidden><span id="capture-status" class="capture-status" role="status"></span><button id="capture-copy" type="button" class="secondary" hidden>Copy</button><button id="capture-save" type="button" class="secondary">Save</button></div>
         </div>
       </section>
     </aside>
@@ -578,7 +621,7 @@
   </main>
 
   <script id="core-logic">
-    var APP_VERSION = "2.3.0";
+    var APP_VERSION = "2.4.0";
     var AXIS_GRID_DEFAULT_COLOR = "#b8c0c7";
     var AXIS_GRID_DEFAULT_KML_WIDTH = 3;
     var EARTH_RADIUS_NM = 3440.065;
@@ -736,8 +779,8 @@
       return `ARC ${formatCoordinatePairCompact(center, format)}`;
     }
 
-    function formatAxisDefaultName(magneticHeading, bullseye, format) {
-      return `AXIS ${formatAxisName(magneticHeading)} ${formatCoordinatePairCompact(bullseye, format)}`;
+    function formatAxisDefaultName(magneticHeading) {
+      return `AXIS ${formatAxisName(magneticHeading)}`;
     }
 
     function nextBullseyePointName(existingObjects) {
@@ -809,6 +852,15 @@
 
     function formatCoordinatePairPrecision(point, format, precision) {
       return `${formatCoordinatePrecision(point.lat, true, format, precision)} / ${formatCoordinatePrecision(point.lon, false, format, precision)}`;
+    }
+
+    function formatPreviewPopupCoordinatePair(point, format, precision) {
+      const formatValue = (value, isLat) => {
+        const minutes = Math.abs(value) * 60;
+        const wholeMinute = Math.abs(minutes - Math.round(minutes)) < 1e-8;
+        return formatCoordinatePrecision(value, isLat, format, format === "ddm" && wholeMinute ? "less" : precision);
+      };
+      return `${formatValue(point.lat, true)} / ${formatValue(point.lon, false)}`;
     }
 
     function formatGridSegmentCoordinates(segments, format, precision) {
@@ -1484,6 +1536,113 @@
       };
     }
 
+    function previewRadiusGeometry(object) {
+      const center = object?.type === "SAM Ring" ? object.center : object?.previewArcCenter;
+      if (!center || !Array.isArray(object.coordinates) || object.coordinates.length < 2) return null;
+      const radius = object.type === "SAM Ring" ? Number(object.radius) : calculateRangeBearing(center, object.coordinates[0]).distanceNm;
+      if (!Number.isFinite(radius) || radius <= 0) return null;
+      const points = object.type === "SAM Ring" ? object.coordinates : object.coordinates.filter(point => Math.abs(calculateRangeBearing(center, point).distanceNm - radius) <= Math.max(0.01, radius * 0.001));
+      if (points.length < 2) return null;
+      return { points, radius };
+    }
+
+    function defaultRadiusLabelFraction(object) {
+      return object.type === "SAM Ring" ? 0.25 : 0.5;
+    }
+
+    function nearestVisibleRadiusPoint(points, preferred, width, height, target = null) {
+      let best = null;
+      const margin = 24;
+      for (let index = 0; index < points.length - 1; index++) {
+        const a = points[index], b = points[index + 1];
+        if (!a || !b) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        let lo = 0, hi = 1;
+        for (const [p, q] of [[-dx, a.x - margin], [dx, width - margin - a.x], [-dy, a.y - margin], [dy, height - margin - a.y]]) {
+          if (p === 0) { if (q < 0) { lo = 1; hi = 0; break; } continue; }
+          const t = q / p;
+          if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t);
+        }
+        if (lo > hi) continue;
+        const desired = target ? ((target.x - a.x) * dx + (target.y - a.y) * dy) / (dx * dx + dy * dy || 1) : preferred * (points.length - 1) - index;
+        const t = Math.max(lo, Math.min(hi, desired));
+        const point = { x: a.x + dx * t, y: a.y + dy * t };
+        const fraction = (index + t) / (points.length - 1);
+        const score = target ? Math.hypot(point.x - target.x, point.y - target.y) : Math.abs(fraction - preferred);
+        if (!best || score < best.score) best = { ...point, fraction, score };
+      }
+      return best;
+    }
+
+    function previewScaleLabelCandidates(object) {
+      const labels = [];
+      const formatDistance = value => String(Number(Number(value).toFixed(6)));
+      if (object?.type === "Tickmark Group") {
+        for (const mark of object.tickmarks || []) {
+          if (!Number.isFinite(mark.distanceNm) || mark.coordinates?.length < 2) continue;
+          labels.push({ text: formatDistance(mark.distanceNm), point: mark.coordinates[0], from: mark.coordinates[1], priority: mark.kind === "Main" ? 1 : 4, tickKind: mark.kind, distanceNm: mark.distanceNm });
+        }
+      }
+      if (object?.type !== "B/E Spider" || !object.spiderSettings) return labels;
+      const settings = object.spiderSettings;
+      const mode = object.createdBullseye?.mode;
+      const suffix = mode === "none" ? "T" : "";
+      const start = settings.fullCircle ? 0 : Number(settings.startRadial) || 0;
+      const addRadials = (values, segments, priority, interval) => {
+        (values || []).forEach((radial, index) => {
+          const segment = segments?.[index];
+          if (!Number.isFinite(radial) || segment?.length < 2) return;
+          const offset = normalizeBearing(radial - start);
+          if (interval < 10 && Math.abs(offset / 10 - Math.round(offset / 10)) > 1e-6) return;
+          labels.push({ text: `${formatRadialValue(radial)}°${suffix}`, point: segment.at(-1), from: segment[0], priority });
+        });
+      };
+      addRadials(settings.cardinalRadials, object.cardinalSegments, 0, 90);
+      addRadials(settings.majorRadials, object.segments, 2, settings.majorIntervalDeg);
+      addRadials(settings.minorRadials, object.minorSegments, 3, settings.minorIntervalDeg);
+      const cardinalRanges = settings.cardinalRingRangesNm || [];
+      const normalRanges = (settings.ringRangesNm || []).filter(range => !cardinalRanges.some(value => Math.abs(value - range) < 1e-9));
+      const addRing = (range, segment) => {
+        if (!Number.isFinite(range) || !segment?.length) return;
+        const fraction = settings.fullCircle ? 0.25 : 0.5;
+        const point = segment[Math.round((segment.length - 1) * fraction)];
+        labels.push({ text: formatDistance(range), point, priority: 1 });
+      };
+      cardinalRanges.forEach((range, index) => addRing(range, object.cardinalRangeRingSegments?.[index]));
+      const endIndex = normalRanges.findIndex(range => Math.abs(range - settings.endRangeNm) < 1e-9);
+      if (endIndex >= 0) addRing(normalRanges[endIndex], object.rangeRingSegments?.[endIndex]);
+      return labels;
+    }
+
+    function selectPreviewScaleLabels(candidates, mode, width, height) {
+      if (mode === "off") return [];
+      const visible = candidates.map((candidate, index) => ({ ...candidate, index })).filter(({ rect }) =>
+        rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= width && rect.y + rect.height <= height
+      );
+      if (mode === "all") return visible;
+      const autoVisible = visible.filter(label => !(label.tickKind === "Sub" && label.tickSpacing < 45) && !(label.tickKind && label.distanceNm === 0));
+      autoVisible.sort((a, b) => a.priority - b.priority || a.index - b.index);
+      const cells = new Map();
+      const selected = [];
+      for (const candidate of autoVisible) {
+        const rect = candidate.rect;
+        const keys = [];
+        for (let x = Math.floor(rect.x / 64); x <= Math.floor((rect.x + rect.width) / 64); x += 1) {
+          for (let y = Math.floor(rect.y / 64); y <= Math.floor((rect.y + rect.height) / 64); y += 1) keys.push(`${x}:${y}`);
+        }
+        const overlaps = keys.some(key => (cells.get(key) || []).some(other =>
+          rect.x < other.x + other.width && other.x < rect.x + rect.width && rect.y < other.y + other.height && other.y < rect.y + rect.height
+        ));
+        if (overlaps) continue;
+        selected.push(candidate);
+        for (const key of keys) {
+          if (!cells.has(key)) cells.set(key, []);
+          cells.get(key).push(rect);
+        }
+      }
+      return selected;
+    }
+
     function lineSegmentIntersection(a, b, c, d) {
       const abX = b.x - a.x;
       const abY = b.y - a.y;
@@ -1561,6 +1720,7 @@
     }
 
     function previewVertexLabels(object) {
+      if (object.type === "Tickmark Group") return [];
       const generated = object.type === "B/E Spider" || object.type === "Grid Group" || object.type === "SAM Ring" || Boolean(object.previewArcCenter);
       const center = object.previewArcCenter || (object.type === "Grid Group" ? object.origin : object.type === "B/E Spider" ? object.createdBullseye : object.type === "SAM Ring" ? object.center : null);
       const coordinates = generated ? (center ? [center] : []) : object.coordinates.length >= 3 ? withoutClosingCoordinate(object.coordinates) : object.coordinates;
@@ -1667,10 +1827,73 @@
       return Math.atan(Math.sinh(Number(y) * Math.PI / 180)) * 180 / Math.PI;
     }
 
+    function previewDisplayLongitude(lon) {
+      return ((Number(lon) + 30) % 360 + 360) % 360 - 30;
+    }
+
+    function normalizePreviewLongitude(lon) {
+      return ((Number(lon) + 180) % 360 + 360) % 360 - 180;
+    }
+
+    function splitPreviewPolyline(points, west, east) {
+      if (!points.length) return [];
+      const width = east - west;
+      const parts = [[points[0]]];
+      for (let i = 1; i < points.length; i += 1) {
+        const start = points[i - 1];
+        const end = points[i];
+        const delta = end.x - start.x;
+        if (Math.abs(delta) <= width / 2) {
+          parts.at(-1).push(end);
+          continue;
+        }
+        const adjustedX = end.x + (delta > 0 ? -width : width);
+        const edge = delta > 0 ? west : east;
+        const opposite = delta > 0 ? east : west;
+        const fraction = (edge - start.x) / (adjustedX - start.x);
+        const y = start.y + (end.y - start.y) * fraction;
+        parts.at(-1).push({ x: edge, y });
+        parts.push([{ x: opposite, y }, end]);
+      }
+      return parts;
+    }
+
+    function clipPreviewPolygon(points, west, east) {
+      if (points.length < 3) return [];
+      const width = east - west;
+      const unwrapped = [points[0]];
+      for (let i = 1; i < points.length; i += 1) {
+        let x = points[i].x;
+        const last = unwrapped.at(-1).x;
+        while (x - last > width / 2) x -= width;
+        while (x - last < -width / 2) x += width;
+        unwrapped.push({ x, y: points[i].y });
+      }
+      const clip = (polygon, edge, keepGreater) => {
+        const result = [];
+        for (let i = 0; i < polygon.length; i += 1) {
+          const a = polygon[(i + polygon.length - 1) % polygon.length];
+          const b = polygon[i];
+          const insideA = keepGreater ? a.x >= edge : a.x <= edge;
+          const insideB = keepGreater ? b.x >= edge : b.x <= edge;
+          if (insideA !== insideB) {
+            const t = (edge - a.x) / (b.x - a.x);
+            result.push({ x: edge, y: a.y + (b.y - a.y) * t });
+          }
+          if (insideB) result.push(b);
+        }
+        return result;
+      };
+      return [-width, 0, width].map(shift => {
+        const shifted = unwrapped.map(point => ({ x: point.x + shift, y: point.y }));
+        return clip(clip(shifted, west, true), east, false);
+      }).filter(polygon => polygon.length >= 3);
+    }
+
     function createPreviewProjection(coordinates, width, height, padding) {
       if (!coordinates.length) return [];
-      const minLon = Math.min(...coordinates.map(point => point.lon));
-      const maxLon = Math.max(...coordinates.map(point => point.lon));
+      const minLon = Math.min(...coordinates.map(point => previewDisplayLongitude(point.lon)));
+      const maxLon = Math.max(...coordinates.map(point => previewDisplayLongitude(point.lon)));
       const minLat = Math.min(...coordinates.map(point => point.lat));
       const maxLat = Math.max(...coordinates.map(point => point.lat));
       const minY = previewMercatorY(minLat);
@@ -1682,16 +1905,24 @@
       const drawnHeight = ySpan * scale;
       const offsetX = (width - drawnWidth) / 2;
       const offsetY = (height - drawnHeight) / 2;
+      const projectRaw = point => ({
+        x: offsetX + (point.lon - minLon) * scale,
+        y: height - (offsetY + (previewMercatorY(point.lat) - minY) * scale)
+      });
+      const unprojectRaw = point => ({
+        lat: previewMercatorLat(minY + (height - point.y - offsetY) / scale),
+        lon: minLon + (point.x - offsetX) / scale
+      });
       return {
         bounds: { minLon, maxLon, minLat, maxLat },
-        project: point => ({
-          x: offsetX + (point.lon - minLon) * scale,
-          y: height - (offsetY + (previewMercatorY(point.lat) - minY) * scale)
-        }),
-        unproject: point => ({
-          lat: previewMercatorLat(minY + (height - point.y - offsetY) / scale),
-          lon: minLon + (point.x - offsetX) / scale
-        })
+        worldWidth: 360 * scale,
+        projectRaw,
+        unprojectRaw,
+        project: point => projectRaw({ ...point, lon: previewDisplayLongitude(point.lon) }),
+        unproject: point => {
+          const coordinate = unprojectRaw(point);
+          return { ...coordinate, lon: normalizePreviewLongitude(coordinate.lon) };
+        }
       };
     }
 
@@ -1722,10 +1953,19 @@
     }
 
     function coastlinePathToPreview(pathData, project) {
+      let previousLon = null;
       return pathData.replace(/([ML])(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, command, lon, lat) => {
+        const displayLon = previewDisplayLongitude(lon);
+        if (command === "L" && previousLon !== null && Math.abs(displayLon - previousLon) > 180) command = "M";
+        previousLon = displayLon;
         const point = project({ lon: Number(lon), lat: Number(lat) });
         return `${command}${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
       });
+    }
+
+    function previewCoastlineIntersects(bbox, bounds) {
+      if (bbox[3] < bounds.minLat || bbox[1] > bounds.maxLat) return false;
+      return [0, 360].some(shift => bbox[0] + shift <= bounds.maxLon && bbox[2] + shift >= bounds.minLon);
     }
 
     function objectKmlWidth(object, fallbackWidth) {
@@ -2057,6 +2297,19 @@
         : { width: 600, height: 600 / aspect };
     }
 
+    function minimumPreviewZoom(aspectRatio, worldWidth) {
+      if (!Number.isFinite(worldWidth) || worldWidth <= 0) return 0.02;
+      return Math.min(1, Math.max(0.02, previewBaseExtent(aspectRatio).width / worldWidth));
+    }
+
+    function constrainPreviewCenterY(centerY, width, height, rotationDeg, northY, southY) {
+      const radians = rotationDeg * Math.PI / 180;
+      const halfHeight = (Math.abs(Math.sin(radians)) * width + Math.abs(Math.cos(radians)) * height) / 2;
+      const low = northY + halfHeight;
+      const high = southY - halfHeight;
+      return low > high ? (northY + southY) / 2 : Math.max(low, Math.min(high, centerY));
+    }
+
     function rotatePreviewPoint(point, center, angleDeg) {
       const radians = angleDeg * Math.PI / 180;
       const cos = Math.cos(radians);
@@ -2075,11 +2328,63 @@
       return Object.is(rotation, -0) || rotation === -360 ? 0 : rotation;
     }
 
+    function layoutObjectTableGroups(groupHeights, columnCount, gap) {
+      if (!groupHeights.length) return { placements: [], columnHeights: [] };
+      const columns = Math.min(Math.max(1, Math.floor(Number(columnCount) || 1)), groupHeights.length, 3);
+      const heights = groupHeights.map(height => Math.max(0, Math.ceil(Number(height) || 0)));
+      const spacing = Math.max(0, Math.ceil(Number(gap) || 0));
+      let low = heights.reduce((max, height) => Math.max(max, height), 0);
+      let high = heights.reduce((sum, height) => sum + height, 0) + spacing * (heights.length - 1);
+      const requiredColumns = limit => {
+        let count = 1;
+        let current = 0;
+        let hasGroup = false;
+        for (const height of heights) {
+          if (hasGroup && current + spacing + height > limit) {
+            count += 1;
+            current = 0;
+            hasGroup = false;
+          }
+          current += (hasGroup ? spacing : 0) + height;
+          hasGroup = true;
+        }
+        return count;
+      };
+      while (low < high) {
+        const middle = Math.floor((low + high) / 2);
+        if (requiredColumns(middle) <= columns) high = middle;
+        else low = middle + 1;
+      }
+      const columnHeights = Array(columns).fill(0);
+      const counts = Array(columns).fill(0);
+      let column = 0;
+      const placements = heights.map((height, index) => {
+        if (column < columns - 1 && counts[column] &&
+            (columnHeights[column] + spacing + height > low || heights.length - index === columns - column - 1)) column += 1;
+        const y = columnHeights[column] + (counts[column] ? spacing : 0);
+        columnHeights[column] = y + height;
+        counts[column] += 1;
+        return { column, y };
+      });
+      return { placements, columnHeights };
+    }
+
     function previewSnapshotDimensions(width, height) {
       return {
-        width: Math.max(1, Math.round(Number(width) * 2)),
-        height: Math.max(1, Math.round(Number(height) * 2))
+        width: Math.max(1, Math.round(Number(width) * 1.5)),
+        height: Math.max(1, Math.round(Number(height) * 1.5))
       };
+    }
+
+    function previewSnapshotCrop(rect, stageWidth, stageHeight, dimensions) {
+      const clamp = (value, max) => Math.min(max, Math.max(0, value));
+      const sx = dimensions.width / stageWidth;
+      const sy = dimensions.height / stageHeight;
+      const left = clamp(Math.round(rect.x * sx), dimensions.width - 1);
+      const top = clamp(Math.round(rect.y * sy), dimensions.height - 1);
+      const right = clamp(Math.round((rect.x + rect.width) * sx), dimensions.width);
+      const bottom = clamp(Math.round((rect.y + rect.height) * sy), dimensions.height);
+      return { x: left, y: top, width: Math.max(1, right - left), height: Math.max(1, bottom - top) };
     }
   </script>
 
@@ -2087,6 +2392,10 @@
     (() => {
       const objects = [];
       const hiddenPreviewObjectIds = new Set();
+      const hiddenPreviewLabelObjectIds = new Set();
+      const previewRadiusLabelPositions = new Map();
+      let previewRadiusLabelDrag = null;
+      let previewLabelDensity = "auto";
       const deletedObjectHistory = [];
       const previewLayers = [];
       // Replace these embedded KML entries when the bundled AIP map layer source changes.
@@ -2135,6 +2444,24 @@
       const FILL_PRESET_COLORS = ["#F6D6D6","#D7E8F5","#DCEEDC","#F7E4CC","#FFF3C4"];
       const $ = id => document.getElementById(id);
       $("coordinate-resolution").textContent = `Resolution: approx. ${coordinateResolutionText(coordinateFormat, coordinatePrecision)}`;
+      const settingsToggle = $("settings-toggle");
+      const settingsPanel = $("settings-panel");
+      const setSettingsOpen = (open, restoreFocus = false) => {
+        settingsPanel.hidden = !open;
+        settingsToggle.setAttribute("aria-expanded", String(open));
+        if (open) settingsPanel.focus();
+        else if (restoreFocus) settingsToggle.focus();
+      };
+      settingsToggle.addEventListener("click", () => setSettingsOpen(settingsPanel.hidden));
+      document.addEventListener("pointerdown", event => {
+        if (!settingsPanel.hidden && !settingsPanel.contains(event.target) && !settingsToggle.contains(event.target)) setSettingsOpen(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || settingsPanel.hidden) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setSettingsOpen(false, true);
+      }, true);
       const numberValue = id => Number($(id).value);
       const requiredNumber = (id, label) => parseRequiredNumber($(id).value, label);
       $("app-version").textContent = `v${APP_VERSION}`;
@@ -2269,7 +2596,7 @@
           { x: x + width, y },
           { x, y: y + height },
           { x: x + width, y: y + height }
-        ].map(point => lastPreviewProjection.unproject(inverseRotatePreviewPoint(point, center, previewRotationDeg)));
+        ].map(point => lastPreviewProjection.unprojectRaw(inverseRotatePreviewPoint(point, center, previewRotationDeg)));
         return {
           minLon: Math.min(...corners.map(point => point.lon)),
           maxLon: Math.max(...corners.map(point => point.lon)),
@@ -2285,7 +2612,7 @@
         const coastBounds = currentPreviewGeoBounds();
         if (!coastBounds) return;
         for (const coastline of COASTLINE_SVG_PATHS) {
-          if (!bboxIntersects(coastline.bbox, coastBounds)) continue;
+          if (!previewCoastlineIntersects(coastline.bbox, coastBounds)) continue;
           const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
           path.setAttribute("class", "coastline-preview");
           path.setAttribute("opacity", "0.9");
@@ -2328,7 +2655,7 @@
         const samples = [];
         for (let index = 0; index <= 40; index += 1) {
           const fraction = index / 40;
-          const projected = lastPreviewProjection.project({
+          const projected = lastPreviewProjection.projectRaw({
             lat: start.lat + (end.lat - start.lat) * fraction,
             lon: start.lon + (end.lon - start.lon) * fraction
           });
@@ -2340,7 +2667,7 @@
             displayed.y <= viewBox.y + viewBox.height + 1e-9
           ) samples.push(displayed);
         }
-        if (!samples.length) samples.push(previewDisplayPoint(lastPreviewProjection.project(start)));
+        if (!samples.length) samples.push(previewDisplayPoint(lastPreviewProjection.projectRaw(start)));
         const chosen = samples.reduce((best, point) => {
           if (edge === "bottom") return point.y > best.y ? point : best;
           return point.x < best.x ? point : best;
@@ -2359,6 +2686,9 @@
         labelGroup.replaceChildren();
         const bounds = currentPreviewGeoBounds();
         if (!bounds) return;
+        bounds.minLon = Math.max(-30, bounds.minLon);
+        bounds.maxLon = Math.min(330, bounds.maxLon);
+        if (bounds.minLon > bounds.maxLon) return;
         const values = $("kml-preview").getAttribute("viewBox").split(/\s+/).map(Number);
         if (values.length !== 4 || values.some(value => !Number.isFinite(value))) return;
         const [viewX, viewY, viewWidth, viewHeight] = values;
@@ -2373,8 +2703,8 @@
         const strokeWidth = 3 / previewZoom;
         const inset = 6 / previewZoom;
         const addLine = (start, end) => {
-          const a = lastPreviewProjection.project(start);
-          const b = lastPreviewProjection.project(end);
+          const a = lastPreviewProjection.projectRaw(start);
+          const b = lastPreviewProjection.projectRaw(end);
           const line = document.createElementNS(ns, "line");
           line.setAttribute("class", "preview-grid-line");
           line.setAttribute("x1", a.x);
@@ -2399,7 +2729,7 @@
           const end = { lat: bounds.maxLat, lon };
           addLine(start, end);
           const point = previewGridLabelPoint(start, end, "bottom", viewBox, inset);
-          addLabel(formatGridDegreeLabel(lon, false, lonStep), point.x, point.y);
+          addLabel(formatGridDegreeLabel(normalizePreviewLongitude(lon), false, lonStep), point.x, point.y);
         }
         for (let lat = Math.ceil(bounds.minLat / latStep) * latStep; lat <= bounds.maxLat + 1e-9; lat += latStep) {
           const start = { lat, lon: bounds.minLon };
@@ -2426,6 +2756,9 @@
 
       function applyPreviewRotation() {
         const geographic = $("preview-geographic-layer");
+        const viewBox = $("kml-preview").viewBox.baseVal;
+        constrainPreviewPan(viewBox.width, viewBox.height);
+        $("kml-preview").setAttribute("viewBox", `${300 - viewBox.width / 2 + previewPanX} ${150 - viewBox.height / 2 + previewPanY} ${viewBox.width} ${viewBox.height}`);
         const center = previewViewCenter();
         if (geographic) geographic.setAttribute("transform", `rotate(${previewRotationDeg} ${center.x} ${center.y})`);
         const arrow = $("preview-bearing-arrow");
@@ -2433,6 +2766,7 @@
         renderPreviewRotationIndicator();
         renderPreviewMeasureRoute();
         renderPreviewCoordinatePopups();
+        drawPreviewScaleLabels();
       }
 
       function renderPreviewRotationIndicator() {
@@ -2535,12 +2869,26 @@
         const x = rendered.viewBox.x + rendered.viewBox.width - (14 + 6) / rendered.width * rendered.viewBox.width - targetPixelWidth / rendered.width * rendered.viewBox.width;
         const leftPoint = inverseRotatePreviewPoint({ x, y }, previewViewCenter(), previewRotationDeg);
         const rightPoint = inverseRotatePreviewPoint({ x: x + targetPixelWidth / rendered.width * rendered.viewBox.width, y }, previewViewCenter(), previewRotationDeg);
-        const left = lastPreviewProjection.unproject(leftPoint);
-        const right = lastPreviewProjection.unproject(rightPoint);
+        const left = lastPreviewProjection.unprojectRaw(leftPoint);
+        const right = lastPreviewProjection.unprojectRaw(rightPoint);
+        if (![left.lat, left.lon, right.lat, right.lon].every(Number.isFinite) ||
+            Math.abs(left.lat) > 85.05112878 || Math.abs(right.lat) > 85.05112878 ||
+            Math.abs(right.lon - left.lon) > 180) {
+          bar.hidden = true;
+          return;
+        }
         const targetDistanceNm = calculateRangeBearing(left, right).distanceNm;
         const niceDistances = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
-        const distanceNm = niceDistances.filter(value => value <= targetDistanceNm).at(-1) || niceDistances[0];
-        const pixelWidth = Math.max(30, Math.min(180, targetPixelWidth * distanceNm / Math.max(1e-9, targetDistanceNm)));
+        if (!Number.isFinite(targetDistanceNm) || targetDistanceNm < niceDistances[0]) {
+          bar.hidden = true;
+          return;
+        }
+        const distanceNm = niceDistances.filter(value => value <= targetDistanceNm).at(-1);
+        const pixelWidth = targetPixelWidth * distanceNm / targetDistanceNm;
+        if (pixelWidth < 30) {
+          bar.hidden = true;
+          return;
+        }
         bar.querySelector(".scale-line").style.width = `${pixelWidth}px`;
         bar.querySelector(".scale-label").textContent = `${distanceNm} NM`;
         bar.hidden = false;
@@ -2654,10 +3002,21 @@
         return entry;
       }
 
+      function constrainPreviewPan(width, height) {
+        if (!lastPreviewProjection?.project) return;
+        const northY = lastPreviewProjection.project({ lat: 85.05112878, lon: 0 }).y;
+        const southY = lastPreviewProjection.project({ lat: -85.05112878, lon: 0 }).y;
+        previewPanY = constrainPreviewCenterY(150 + previewPanY, width, height, previewRotationDeg, northY, southY) - 150;
+        const westX = lastPreviewProjection.projectRaw({ lat: 0, lon: -30 }).x;
+        const eastX = lastPreviewProjection.projectRaw({ lat: 0, lon: 330 }).x;
+        previewPanX = constrainPreviewCenterY(300 + previewPanX, height, width, previewRotationDeg, westX, eastX) - 300;
+      }
+
       function refreshPreviewViewport() {
         const base = previewBaseExtent(previewAspectRatio);
         const width = base.width / previewZoom;
         const height = base.height / previewZoom;
+        constrainPreviewPan(width, height);
         const viewBox = `${300 - width / 2 + previewPanX} ${150 - height / 2 + previewPanY} ${width} ${height}`;
         $("kml-preview").setAttribute("viewBox", viewBox);
         const pointWidth = Math.max(1, Number($("kml-line-width").value) || 4);
@@ -2699,6 +3058,96 @@
           group.append(label);
           });
         });
+      }
+
+      function previewRadiusScreenPoints(object, view, scale) {
+        const geometry = previewRadiusGeometry(object);
+        if (!geometry) return null;
+        const points = geometry.points.map(point => {
+          const projected = lastPreviewProjection.project(point);
+          const displayed = previewDisplayPoint(projected);
+          return { x: (displayed.x - view.x) * scale, y: (displayed.y - view.y) * scale, projectedX: projected.x };
+        });
+        for (let i = points.length - 1; i > 0; i--) {
+          if (Math.abs(points[i].projectedX - points[i - 1].projectedX) > lastPreviewProjection.worldWidth / 2) points.splice(i, 0, null);
+        }
+        return { ...geometry, points };
+      }
+
+      function drawPreviewScaleLabels() {
+        const group = $("preview-scale-label-layer");
+        if (!group || !lastPreviewProjection) return;
+        group.replaceChildren();
+        if (previewLabelDensity === "off") return;
+        const rendered = previewRenderedViewBoxRect();
+        if (!rendered.width || !rendered.height) return;
+        const view = rendered.viewBox;
+        const scale = rendered.width / view.width;
+        const canvas = document.createElement("canvas");
+        const measure = canvas.getContext("2d");
+        if (!measure || !Number.isFinite(scale) || scale <= 0) return;
+        measure.font = "600 12px system-ui, sans-serif";
+        const toPixels = point => ({ x: (point.x - view.x) * scale, y: (point.y - view.y) * scale });
+        const candidates = [];
+        for (const object of objects) {
+          if (hiddenPreviewObjectIds.has(object.id) || hiddenPreviewLabelObjectIds.has(object.id)) continue;
+          const radiusGeometry = previewRadiusScreenPoints(object, view, scale);
+          if (radiusGeometry) {
+            const preferred = previewRadiusLabelPositions.get(object.id) ?? defaultRadiusLabelFraction(object);
+            const position = nearestVisibleRadiusPoint(radiusGeometry.points, preferred, rendered.width, rendered.height);
+            if (position) {
+              const text = `R ${Number(radiusGeometry.radius.toFixed(3))}`;
+              const textWidth = Math.ceil(measure.measureText(text).width);
+              const x = position.x, y = position.y - 10;
+              candidates.push({ text, x, y, objectId: object.id, radiusLabel: true, priority: previewRadiusLabelPositions.has(object.id) ? -1 : 1, rect: { x: x - textWidth / 2 - 3, y: y - 9, width: textWidth + 6, height: 18 } });
+            }
+          }
+          const objectLabels = previewScaleLabelCandidates(object);
+          for (const [labelIndex, label] of objectLabels.entries()) {
+            const projected = lastPreviewProjection.project(label.point);
+            if (label.tickKind === "Sub") {
+              label.tickSpacing = Math.min(...[objectLabels[labelIndex - 1], objectLabels[labelIndex + 1]].filter(Boolean).map(neighbor => {
+                const other = lastPreviewProjection.project(neighbor.point);
+                other.x += Math.round((projected.x - other.x) / lastPreviewProjection.worldWidth) * lastPreviewProjection.worldWidth;
+                return Math.hypot(projected.x - other.x, projected.y - other.y) * scale;
+              }));
+            }
+            const point = toPixels(previewDisplayPoint(projected));
+            const textWidth = Math.ceil(measure.measureText(label.text).width);
+            let x = point.x + textWidth / 2 + 5;
+            let y = point.y - 8;
+            if (label.from) {
+              const fromProjected = lastPreviewProjection.project(label.from);
+              fromProjected.x += Math.round((projected.x - fromProjected.x) / lastPreviewProjection.worldWidth) * lastPreviewProjection.worldWidth;
+              const from = toPixels(previewDisplayPoint(fromProjected));
+              const dx = point.x - from.x;
+              const dy = point.y - from.y;
+              const length = Math.hypot(dx, dy);
+              if (length < 1e-6) continue;
+              const nx = dx / length;
+              const ny = dy / length;
+              const offset = 7 + (Math.abs(nx) * textWidth + Math.abs(ny) * 14) / 2;
+              x = point.x + nx * offset;
+              y = point.y + ny * offset;
+            }
+            candidates.push({ ...label, x, y, rect: { x: x - textWidth / 2 - 3, y: y - 9, width: textWidth + 6, height: 18 } });
+          }
+        }
+        const ns = "http://www.w3.org/2000/svg";
+        for (const label of selectPreviewScaleLabels(candidates, previewLabelDensity, rendered.width, rendered.height)) {
+          const text = document.createElementNS(ns, "text");
+          text.setAttribute("class", "preview-scale-label");
+          text.setAttribute("x", String(view.x + label.x / scale));
+          text.setAttribute("y", String(view.y + label.y / scale));
+          text.setAttribute("font-size", String(12 / scale));
+          text.setAttribute("stroke-width", String(3 / scale));
+          if (label.radiusLabel) {
+            text.classList.add("preview-radius-label");
+            text.dataset.objectId = String(label.objectId);
+          }
+          text.textContent = label.text;
+          group.append(text);
+        }
       }
 
       function applyPreviewZoom() {
@@ -2748,7 +3197,7 @@
 
       function setPreviewZoom(value, anchor = null) {
         const oldZoom = previewZoom;
-        previewZoom = Math.min(128, Math.max(0.02, Number(value) || 1));
+        previewZoom = Math.min(128, Math.max(minimumPreviewZoom(previewAspectRatio, lastPreviewProjection?.worldWidth), Number(value) || 1));
         if (anchor && previewZoom !== oldZoom) {
           const base = previewBaseExtent(previewAspectRatio);
           const center = previewViewCenter();
@@ -2935,6 +3384,10 @@
         const gridLabelGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
         gridLabelGroup.id = "preview-grid-label-layer";
         svg.append(gridLabelGroup);
+        const scaleLabelGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        scaleLabelGroup.id = "preview-scale-label-layer";
+        scaleLabelGroup.setAttribute("aria-label", "Spider and tickmark labels");
+        svg.append(scaleLabelGroup);
         const vertexLabelGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
         vertexLabelGroup.id = "preview-vertex-label-layer";
         svg.append(vertexLabelGroup);
@@ -2961,29 +3414,44 @@
         let offset = 0;
         const previewWidth = Math.max(1, Number($("kml-line-width").value) || 4);
         const pointRadius = Math.max(2 / previewZoom, Math.min(4 / previewZoom, previewWidth * 0.9));
+        const mapWest = projection.projectRaw({ lat: 0, lon: -30 }).x;
+        const mapEast = projection.projectRaw({ lat: 0, lon: 330 }).x;
         const drawSegments = (segments, points, color, fillColor, strokeWidth, strokeOpacity = 1, className = "") => {
           let segmentOffset = 0;
           for (const segment of segments) {
             const segmentPoints = points.slice(segmentOffset, segmentOffset + segment.length);
             segmentOffset += segment.length;
-            const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-            polyline.setAttribute("points", segmentPoints.map(point => `${point.x},${point.y}`).join(" "));
-            polyline.setAttribute("fill", fillColor || "none");
-            polyline.setAttribute("fill-opacity", fillColor ? "0.15" : "0");
-            polyline.setAttribute("stroke", color);
-            polyline.setAttribute("stroke-opacity", String(strokeOpacity));
-            polyline.setAttribute("stroke-width", String(strokeWidth));
-            polyline.setAttribute("vector-effect", "non-scaling-stroke");
-            if (className) polyline.setAttribute("class", className);
-            geographicGroup.append(polyline);
-            if (["pending-custom-preview", "pending-sam-preview", "pending-axis-preview"].includes(className) && segmentPoints.length >= 2) {
-              const hit = polyline.cloneNode();
-              hit.setAttribute("class", className === "pending-sam-preview" ? "pending-sam-hit" : className === "pending-axis-preview" ? "pending-axis-hit" : "pending-custom-hit");
-              hit.setAttribute("fill", "none");
-              hit.setAttribute("stroke", "transparent");
-              hit.setAttribute("stroke-opacity", "1");
-              hit.setAttribute("stroke-width", "18");
-              geographicGroup.append(hit);
+            const parts = splitPreviewPolyline(segmentPoints, mapWest, mapEast);
+            if (fillColor && parts.length > 1) {
+              for (const clipped of clipPreviewPolygon(segmentPoints, mapWest, mapEast)) {
+                const fill = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+                fill.setAttribute("points", clipped.map(point => `${point.x},${point.y}`).join(" "));
+                fill.setAttribute("fill", fillColor);
+                fill.setAttribute("fill-opacity", "0.15");
+                fill.setAttribute("stroke", "none");
+                geographicGroup.append(fill);
+              }
+            }
+            for (const part of parts) {
+              const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+              polyline.setAttribute("points", part.map(point => `${point.x},${point.y}`).join(" "));
+              polyline.setAttribute("fill", parts.length === 1 ? (fillColor || "none") : "none");
+              polyline.setAttribute("fill-opacity", fillColor && parts.length === 1 ? "0.15" : "0");
+              polyline.setAttribute("stroke", color);
+              polyline.setAttribute("stroke-opacity", String(strokeOpacity));
+              polyline.setAttribute("stroke-width", String(strokeWidth));
+              polyline.setAttribute("vector-effect", "non-scaling-stroke");
+              if (className) polyline.setAttribute("class", className);
+              geographicGroup.append(polyline);
+              if (["pending-custom-preview", "pending-sam-preview", "pending-axis-preview"].includes(className) && part.length >= 2) {
+                const hit = polyline.cloneNode();
+                hit.setAttribute("class", className === "pending-sam-preview" ? "pending-sam-hit" : className === "pending-axis-preview" ? "pending-axis-hit" : "pending-custom-hit");
+                hit.setAttribute("fill", "none");
+                hit.setAttribute("stroke", "transparent");
+                hit.setAttribute("stroke-opacity", "1");
+                hit.setAttribute("stroke-width", "18");
+                geographicGroup.append(hit);
+              }
             }
           }
         };
@@ -3409,14 +3877,8 @@
           return nameHeight + group.coordinates.length * rowHeight;
         });
         const columns = Math.min(Math.max(1, Number(columnCount) || 1), Math.max(1, groups.length), 3);
-        const columnHeights = Array.from({ length: columns }, () => 0);
-        const placements = groups.map((_, index) => {
-          const column = index % columns;
-          const y = columnHeights[column];
-          columnHeights[column] += groupHeights[index] + blockGap;
-          return { column, y };
-        });
-        const contentHeight = Math.max(...columnHeights.map(height => Math.max(0, height - blockGap)));
+        const { placements, columnHeights } = layoutObjectTableGroups(groupHeights, columns, blockGap);
+        const contentHeight = Math.max(...columnHeights);
         const width = Math.ceil((tableWidth * columns + columnGap * (columns - 1) + paddingX * 2) * scale);
         const height = Math.ceil((contentHeight + paddingY * 2) * scale);
         canvas.width = width;
@@ -3683,6 +4145,29 @@
         const toggles = document.createElement("div");
         toggles.className = "object-style-row";
         toggles.append(lockToggle, visibilityToggle);
+        if ((object.type === "B/E Spider" && object.spiderSettings) || (object.type === "Tickmark Group" && object.tickmarks?.length) || previewRadiusGeometry(object)) {
+          const labelToggle = document.createElement("label");
+          labelToggle.className = "check object-lock-control";
+          const labelInput = document.createElement("input");
+          labelInput.type = "checkbox";
+          labelInput.checked = !hiddenPreviewLabelObjectIds.has(object.id);
+          labelInput.setAttribute("aria-label", `Show labels for ${object.name}`);
+          labelInput.addEventListener("change", () => {
+            if (labelInput.checked) hiddenPreviewLabelObjectIds.delete(object.id);
+            else hiddenPreviewLabelObjectIds.add(object.id);
+            drawPreviewScaleLabels();
+          });
+          labelToggle.append(labelInput, document.createTextNode(" Show labels"));
+          toggles.append(labelToggle);
+          if (previewRadiusGeometry(object)) {
+            const reset = document.createElement("button");
+            reset.type = "button";
+            reset.className = "secondary small";
+            reset.textContent = "Reset label";
+            reset.addEventListener("click", () => { previewRadiusLabelPositions.delete(object.id); drawPreviewScaleLabels(); });
+            toggles.append(reset);
+          }
+        }
         detailGrid.append(toggles);
         const lineColorRow = document.createElement("div");
         lineColorRow.className = "object-style-row";
@@ -4437,7 +4922,7 @@
           requireFinitePositive(heading, "Heading", true);
           requireFinitePositive(length, "Length", false);
           const trueBearing = resolveTrueBearing(heading, bullseyeBearingContext(bull));
-          const axisName = $("axis-name").value.trim() || formatAxisDefaultName(heading, bull, coordinateFormat);
+          const axisName = $("axis-name").value.trim() || formatAxisDefaultName(heading);
           const axis = {
             name: axisName,
             type: "Axis",
@@ -4802,6 +5287,17 @@
       }
       $("coordinate-format").addEventListener("click", handleCoordinateFormatClick);
       $("settings-coordinate-format").addEventListener("click", handleCoordinateFormatClick);
+      $("label-density").addEventListener("click", event => {
+        const button = event.target.closest("button[data-density]");
+        if (!button || !["auto", "all", "off"].includes(button.dataset.density)) return;
+        previewLabelDensity = button.dataset.density;
+        $("label-density").querySelectorAll("button[data-density]").forEach(option => {
+          const active = option === button;
+          option.classList.toggle("active", active);
+          option.setAttribute("aria-pressed", String(active));
+        });
+        drawPreviewScaleLabels();
+      });
       $("coordinate-precision").addEventListener("click", event => {
         const button = event.target.closest("button[data-precision]");
         if (!button) return;
@@ -5125,12 +5621,7 @@
       document.querySelectorAll("#bull-magvar, #bull-coordinates")
         .forEach(element => element.addEventListener("input", updateBullSummary));
       function updateAxisNamePlaceholder() {
-        try {
-          const bull = getBullseye();
-          $("axis-name").placeholder = $("axis-heading").value.trim() === "" ? `AXIS HDG/RECIP ${formatCoordinatePairCompact(bull, coordinateFormat)}` : formatAxisDefaultName(numberValue("axis-heading"), bull, coordinateFormat);
-        } catch {
-          $("axis-name").placeholder = $("axis-heading").value.trim() === "" ? "AXIS HDG/RECIP" : `AXIS ${formatAxisName(numberValue("axis-heading"))}`;
-        }
+        $("axis-name").placeholder = $("axis-heading").value.trim() === "" ? "AXIS HDG/RECIP" : formatAxisDefaultName(numberValue("axis-heading"));
       }
       $("axis-heading").addEventListener("input", updateAxisNamePlaceholder);
       $("axis-length").addEventListener("input", () => {
@@ -5184,6 +5675,8 @@
       function previewCoordinateAtEvent(event) {
         if (!lastPreviewProjection?.unproject) return null;
         const point = inverseRotatePreviewPoint(previewEventPoint(event), previewViewCenter(), previewRotationDeg);
+        const raw = lastPreviewProjection.unprojectRaw(point);
+        if (raw.lon < -30 || raw.lon > 330 || Math.abs(raw.lat) > 85.05112878) return null;
         return lastPreviewProjection.unproject(point);
       }
 
@@ -5226,13 +5719,16 @@
         if (source.mode === "none") {
           return `${formatHeadingValue(measurement.forwardTrue)}°T → ${measurement.distanceNm.toFixed(1)} NM ← ${formatHeadingValue(measurement.reverseTrue)}°T`;
         }
+        if (source.mode === "gsi2020" && [start, end].some(point => point.lat < 20 || point.lat > 50 || point.lon < 120 || point.lon > 154)) {
+          return `${measurement.distanceNm.toFixed(1)} NM (GSI out of range)`;
+        }
         const startVar = centerVariationFromContext(bearingContextForPoint(source, start), start).magVar;
         const endVar = centerVariationFromContext(bearingContextForPoint(source, end), end).magVar;
         return `${formatHeadingValue(trueToMag(measurement.forwardTrue, startVar))}°M → ${measurement.distanceNm.toFixed(1)} NM ← ${formatHeadingValue(trueToMag(measurement.reverseTrue, endVar))}°M`;
       }
 
-      function measureRouteLegLabel(start, end) {
-        return measurementLabel(start, end);
+      function measureRouteLegLabel(start, end, startPoint, endPoint) {
+        return endPoint.x < startPoint.x ? measurementLabel(end, start) : measurementLabel(start, end);
       }
 
       function previewRulerLabelOffset(midY) {
@@ -5287,12 +5783,18 @@
         const layer = $("preview-ruler-layer");
         layer.replaceChildren();
         const ns = "http://www.w3.org/2000/svg";
-        const line = document.createElementNS(ns, "line");
-        line.setAttribute("class", "preview-ruler-line");
-        line.setAttribute("x1", startPoint.x);
-        line.setAttribute("y1", startPoint.y);
-        line.setAttribute("x2", endPoint.x);
-        line.setAttribute("y2", endPoint.y);
+        const west = lastPreviewProjection.projectRaw({ lat: 0, lon: -30 }).x;
+        const east = lastPreviewProjection.projectRaw({ lat: 0, lon: 330 }).x;
+        const parts = splitPreviewPolyline([previewGeographicPoint(startPoint), previewGeographicPoint(endPoint)], west, east).map(part => part.map(previewDisplayPoint));
+        for (const part of parts) {
+          const line = document.createElementNS(ns, "line");
+          line.setAttribute("class", "preview-ruler-line");
+          line.setAttribute("x1", part[0].x);
+          line.setAttribute("y1", part[0].y);
+          line.setAttribute("x2", part.at(-1).x);
+          line.setAttribute("y2", part.at(-1).y);
+          layer.append(line);
+        }
         const tick = (point, other) => {
           const length = Math.hypot(other.x - point.x, other.y - point.y) || 1;
           const tickHalfLength = 6 / previewZoom;
@@ -5308,24 +5810,25 @@
         };
         const text = document.createElementNS(ns, "text");
         text.setAttribute("class", "preview-ruler-label");
-        const labelTransform = previewLegLabelTransform(startPoint, endPoint);
-        text.dataset.startX = String(startPoint.x);
-        text.dataset.startY = String(startPoint.y);
-        text.dataset.endX = String(endPoint.x);
-        text.dataset.endY = String(endPoint.y);
+        const labelPart = parts.reduce((best, part) => Math.hypot(part.at(-1).x - part[0].x, part.at(-1).y - part[0].y) > Math.hypot(best.at(-1).x - best[0].x, best.at(-1).y - best[0].y) ? part : best);
+        const labelTransform = previewLegLabelTransform(labelPart[0], labelPart.at(-1));
+        text.dataset.startX = String(labelPart[0].x);
+        text.dataset.startY = String(labelPart[0].y);
+        text.dataset.endX = String(labelPart.at(-1).x);
+        text.dataset.endY = String(labelPart.at(-1).y);
         text.setAttribute("x", labelTransform.x);
         text.setAttribute("y", labelTransform.y);
         text.setAttribute("transform", labelTransform.transform);
         text.setAttribute("font-size", String(previewLegLabelFontSize(12)));
         text.setAttribute("stroke-width", String(4 / previewZoom));
-        text.textContent = measurementLabel(startCoordinate, endCoordinate);
+        text.textContent = measureRouteLegLabel(startCoordinate, endCoordinate, labelPart[0], labelPart.at(-1));
         const startMarker = document.createElementNS(ns, "circle");
         startMarker.setAttribute("class", "preview-ruler-start");
         startMarker.setAttribute("cx", startPoint.x);
         startMarker.setAttribute("cy", startPoint.y);
         startMarker.setAttribute("r", String(4 / previewZoom));
         startMarker.setAttribute("stroke-width", String(1.5 / previewZoom));
-        layer.append(line, tick(startPoint, endPoint), tick(endPoint, startPoint), startMarker, text);
+        layer.append(tick(startPoint, parts[0].at(-1)), tick(endPoint, parts.at(-1)[0]), startMarker, text);
       }
 
       function drawStoredPreviewRuler() {
@@ -5353,22 +5856,29 @@
         for (let index = 1; index < projected.length; index += 1) {
           const start = projected[index - 1];
           const end = projected[index];
-          const line = document.createElementNS(ns, "line");
-          line.setAttribute("class", "preview-measure-line");
-          line.setAttribute("x1", start.projected.x);
-          line.setAttribute("y1", start.projected.y);
-          line.setAttribute("x2", end.projected.x);
-          line.setAttribute("y2", end.projected.y);
+          const west = lastPreviewProjection.projectRaw({ lat: 0, lon: -30 }).x;
+          const east = lastPreviewProjection.projectRaw({ lat: 0, lon: 330 }).x;
+          const parts = splitPreviewPolyline([lastPreviewProjection.project(start.coordinate), lastPreviewProjection.project(end.coordinate)], west, east).map(part => part.map(previewDisplayPoint));
+          for (const part of parts) {
+            const line = document.createElementNS(ns, "line");
+            line.setAttribute("class", "preview-measure-line");
+            line.setAttribute("x1", part[0].x);
+            line.setAttribute("y1", part[0].y);
+            line.setAttribute("x2", part.at(-1).x);
+            line.setAttribute("y2", part.at(-1).y);
+            layer.append(line);
+          }
+          const labelPart = parts.reduce((best, part) => Math.hypot(part.at(-1).x - part[0].x, part.at(-1).y - part[0].y) > Math.hypot(best.at(-1).x - best[0].x, best.at(-1).y - best[0].y) ? part : best);
           const label = document.createElementNS(ns, "text");
           label.setAttribute("class", "preview-measure-label");
-          const labelTransform = previewLegLabelTransform(start.projected, end.projected);
+          const labelTransform = previewLegLabelTransform(labelPart[0], labelPart.at(-1));
           label.setAttribute("x", labelTransform.x);
           label.setAttribute("y", labelTransform.y);
           label.setAttribute("transform", labelTransform.transform);
           label.setAttribute("font-size", String(previewLegLabelFontSize(11)));
           label.setAttribute("stroke-width", String(3.5 / previewZoom));
-          label.textContent = measureRouteLegLabel(start.coordinate, end.coordinate);
-          layer.append(line, label);
+          label.textContent = measureRouteLegLabel(start.coordinate, end.coordinate, labelPart[0], labelPart.at(-1));
+          layer.append(label);
         }
         for (const point of projected) {
           const size = 5 / previewZoom;
@@ -5399,6 +5909,12 @@
         return Boolean($("preview-snap")?.checked);
       }
 
+      function previewProjectedParts(polyline) {
+        const west = lastPreviewProjection.projectRaw({ lat: 0, lon: -30 }).x;
+        const east = lastPreviewProjection.projectRaw({ lat: 0, lon: 330 }).x;
+        return splitPreviewPolyline(polyline.map(lastPreviewProjection.project), west, east);
+      }
+
       function previewPointToSegmentDistance(point, start, end) {
         const deltaX = end.x - start.x;
         const deltaY = end.y - start.y;
@@ -5411,9 +5927,9 @@
         let closest = null;
         for (const polyline of segments || []) {
           if (polyline?.length < 2) continue;
-          for (let index = 1; index < polyline.length; index += 1) {
-            const start = lastPreviewProjection.project(polyline[index - 1]);
-            const end = lastPreviewProjection.project(polyline[index]);
+          for (const part of previewProjectedParts(polyline)) for (let index = 1; index < part.length; index += 1) {
+            const start = part[index - 1];
+            const end = part[index];
             const distance = previewPointToSegmentDistance(point, start, end);
             if (!closest || distance < closest.distance) closest = { start, end, distance };
           }
@@ -5425,11 +5941,11 @@
         let closest = null;
         for (const polyline of polylines || []) {
           if (polyline?.length < 2) continue;
-          for (let index = 1; index < polyline.length; index += 1) {
-            const start = lastPreviewProjection.project(polyline[index - 1]);
-            const end = lastPreviewProjection.project(polyline[index]);
+          for (const part of previewProjectedParts(polyline)) for (let index = 1; index < part.length; index += 1) {
+            const start = part[index - 1];
+            const end = part[index];
             const distance = previewPointToSegmentDistance(point, start, end);
-            if (!closest || distance < closest.distance) closest = { polyline, distance };
+            if (!closest || distance < closest.distance) closest = { part, distance };
           }
         }
         return closest;
@@ -5455,9 +5971,9 @@
         const ring = closestPreviewPolyline(source, [...(object.rangeRingSegments || []), ...(object.cardinalRangeRingSegments || [])]);
         if (!radial || !ring) return null;
         let best = null;
-        for (let index = 1; index < ring.polyline.length; index += 1) {
-          const start = lastPreviewProjection.project(ring.polyline[index - 1]);
-          const end = lastPreviewProjection.project(ring.polyline[index]);
+        for (let index = 1; index < ring.part.length; index += 1) {
+          const start = ring.part[index - 1];
+          const end = ring.part[index];
           const intersection = lineSegmentIntersection(radial.start, radial.end, start, end);
           if (!intersection) continue;
           const distance = Math.hypot(intersection.x - source.x, intersection.y - source.y);
@@ -5581,9 +6097,7 @@
       }
 
       function copyPreviewMeasureToCustom() {
-        $("workspace-layout").classList.remove("input-hidden");
-        $("toggle-input-pane").setAttribute("aria-label", "Hide controls");
-        $("toggle-input-pane").title = "Hide controls";
+        setInputPaneHidden(false);
         $("custom-panel").open = true;
         $("custom-point-mode").value = "direct";
         $("custom-point-mode").dispatchEvent(new Event("change"));
@@ -5689,27 +6203,39 @@
           const popup = document.createElement("div");
           popup.className = "preview-coordinate-popup";
           popup.dataset.popupId = String(item.id);
-          const text = formatCoordinatePairPrecision(coordinate, coordinateFormat, coordinatePrecision);
+          const text = formatPreviewPopupCoordinatePair(coordinate, coordinateFormat, coordinatePrecision);
           const coordinateButton = document.createElement("button");
           coordinateButton.type = "button";
           coordinateButton.className = "small";
           coordinateButton.dataset.action = "copy-coordinate";
           coordinateButton.dataset.coordinateText = text;
           coordinateButton.textContent = text;
+          coordinateButton.title = "Copy coordinates";
+          coordinateButton.setAttribute("aria-label", `Copy coordinates: ${text}`);
           popup.append(coordinateButton);
           if (item.measurePointId == null) {
             const addButton = document.createElement("button");
             addButton.type = "button";
-            addButton.className = "small secondary";
+            addButton.className = "small secondary preview-popup-action";
             addButton.dataset.action = "add-measure-point";
             addButton.textContent = "+";
+            addButton.title = "Add point to route";
+            addButton.setAttribute("aria-label", "Add point to route");
             popup.append(addButton);
           }
           const deleteButton = document.createElement("button");
           deleteButton.type = "button";
-          deleteButton.className = "small danger";
+          deleteButton.className = "small danger preview-popup-action";
           deleteButton.dataset.action = "remove-coordinate-popup";
-          deleteButton.textContent = "\u2212";
+          if (item.measurePointId == null) {
+            deleteButton.textContent = "\u00d7";
+            deleteButton.title = "Close coordinate";
+            deleteButton.setAttribute("aria-label", "Close coordinate");
+          } else {
+            deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+            deleteButton.title = "Remove point from route";
+            deleteButton.setAttribute("aria-label", "Remove point from route");
+          }
           popup.append(deleteButton);
           container.append(popup);
           const position = choosePreviewPopupPosition(cssPoint, popup.offsetWidth, popup.offsetHeight, stage.clientWidth, stage.clientHeight, obstacles);
@@ -5811,7 +6337,7 @@
           }
           if (action !== "copy-coordinate") return;
           const measurePoint = item.measurePointId == null ? null : previewMeasurePoints.find(point => point.id === item.measurePointId);
-          const text = formatCoordinatePairPrecision(measurePoint?.coordinate || item.coordinate, coordinateFormat, coordinatePrecision);
+          const text = formatPreviewPopupCoordinatePair(measurePoint?.coordinate || item.coordinate, coordinateFormat, coordinatePrecision);
           let copied = false;
           try {
             await navigator.clipboard.writeText(text);
@@ -5850,6 +6376,12 @@
         }, { passive: false });
         svg.addEventListener("pointerdown", event => {
           svg.setPointerCapture?.(event.pointerId);
+          const radiusLabel = event.target?.closest?.(".preview-radius-label");
+          if (event.button === 0 && radiusLabel && lastPreviewProjection) {
+            event.preventDefault();
+            previewRadiusLabelDrag = { pointerId: event.pointerId, objectId: Number(radiusLabel.dataset.objectId) };
+            return;
+          }
           const measureTarget = event.target?.closest?.(".preview-measure-hit");
           const temporaryTarget = event.target?.closest?.(".preview-context-hit");
           const customTarget = event.target?.closest?.(".pending-custom-hit, .pending-custom-point-hit");
@@ -5973,6 +6505,20 @@
           }
         });
         svg.addEventListener("pointermove", event => {
+          if (previewRadiusLabelDrag?.pointerId === event.pointerId) {
+            const object = objects.find(item => item.id === previewRadiusLabelDrag.objectId);
+            const rendered = previewRenderedViewBoxRect();
+            const view = rendered.viewBox;
+            const scale = rendered.width / view.width;
+            const geometry = object && previewRadiusScreenPoints(object, view, scale);
+            if (geometry) {
+              const pointer = previewEventPoint(event);
+              const target = { x: (pointer.x - view.x) * scale, y: (pointer.y - view.y) * scale };
+              const point = nearestVisibleRadiusPoint(geometry.points, 0.5, rendered.width, rendered.height, target);
+              if (point) { previewRadiusLabelPositions.set(object.id, point.fraction); drawPreviewScaleLabels(); }
+            }
+            return;
+          }
           if (bullDrag?.pointerId === event.pointerId) {
             const previous = $("bull-coordinates").value;
             try {
@@ -6165,8 +6711,9 @@
           }
           if (measurePointDrag?.pointerId === event.pointerId) {
             const point = previewMeasurePoints.find(candidate => candidate.id === measurePointDrag.pointId);
-            if (point && lastPreviewProjection?.unproject) {
-              point.coordinate = snapPreviewCoordinate(previewCoordinateAtEvent(event));
+            const coordinate = previewCoordinateAtEvent(event);
+            if (point && coordinate && lastPreviewProjection?.unproject) {
+              point.coordinate = snapPreviewCoordinate(coordinate);
               renderPreviewMeasureRoute();
               renderPreviewCoordinatePopups();
             }
@@ -6197,6 +6744,7 @@
         });
         const finish = event => {
           cancelTimers();
+          if (previewRadiusLabelDrag?.pointerId === event.pointerId) previewRadiusLabelDrag = null;
           activeTouches.delete(event.pointerId);
           if (activeTouches.size < 2) pinch = null;
           if (ruler?.pointerId === event.pointerId) ruler = null;
@@ -6228,6 +6776,7 @@
       function drawSnapshotScaleBar(context, scaleX, scaleY) {
         const stageRect = $("preview-stage").getBoundingClientRect();
         const bar = $("preview-scale-bar");
+        if (bar.hidden) return;
         const line = bar.querySelector(".scale-line");
         const label = bar.querySelector(".scale-label");
         const rect = bar.getBoundingClientRect();
@@ -6335,7 +6884,7 @@
         drawLabel("N", point(60, 16).x, point(60, 16).y);
       }
 
-      function buildPreviewSnapshotBlob() {
+      function buildPreviewSnapshotBlob(selection = null) {
         const stage = $("preview-stage");
         const svg = $("kml-preview");
         const stageRect = stage.getBoundingClientRect();
@@ -6366,7 +6915,17 @@
               drawSnapshotScaleBar(context, scaleX, scaleY);
               drawSnapshotRotationIndicator(context, scaleX, scaleY);
               drawSnapshotCoordinatePopups(context, scaleX, scaleY);
-              canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG creation failed.")), "image/png");
+              let outputCanvas = canvas;
+              if (selection) {
+                const crop = previewSnapshotCrop(selection, stageRect.width, stageRect.height, dimensions);
+                outputCanvas = document.createElement("canvas");
+                outputCanvas.width = crop.width;
+                outputCanvas.height = crop.height;
+                const outputContext = outputCanvas.getContext("2d");
+                if (!outputContext) throw new Error("Canvas is unavailable.");
+                outputContext.drawImage(canvas, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
+              }
+              outputCanvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG creation failed.")), "image/png");
             } catch (error) {
               reject(error);
             } finally {
@@ -6381,39 +6940,314 @@
         });
       }
 
+      let previewMessageTimer = null;
+      function showPreviewMessage(text, success = false) {
+        const message = $("preview-message");
+        if (previewMessageTimer !== null) clearTimeout(previewMessageTimer);
+        previewMessageTimer = null;
+        message.textContent = text;
+        message.classList.toggle("success", success);
+        if (success) {
+          previewMessageTimer = setTimeout(() => {
+            message.textContent = "";
+            previewMessageTimer = null;
+          }, 3000);
+        }
+      }
+
       function bindPreviewSnapshotControls() {
         const camera = $("preview-camera");
-        const menu = $("preview-camera-menu");
-        const message = $("preview-message");
-        const closeMenu = () => {
-          menu.hidden = true;
-          camera.setAttribute("aria-expanded", "false");
+        const stage = $("preview-stage");
+        const overlay = $("capture-overlay");
+        const selectionBox = $("capture-selection");
+        const guide = $("capture-guide");
+        const allActions = $("capture-all-actions");
+        const selectionActions = $("capture-selection-actions");
+        const selectionStatus = $("capture-status");
+        const retryCopy = $("capture-copy");
+        let start = null;
+        let selected = null;
+        let pointerId = null;
+        let captureSize = null;
+        let selectionRevision = 0;
+        let selectionEnd = null;
+        const captureTouches = new Map();
+        let touchNavigation = null;
+        let suppressTouchSelection = false;
+        let rightPan = null;
+        let autoCloseTimer = null;
+        const cancelAutoClose = () => {
+          if (autoCloseTimer !== null) clearTimeout(autoCloseTimer);
+          autoCloseTimer = null;
+        };
+        const closeCapture = () => {
+          cancelAutoClose();
+          selectionRevision += 1;
+          const captured = new Set([...captureTouches.keys(), pointerId, rightPan?.id]);
+          captured.forEach(id => { if (id != null && overlay.hasPointerCapture(id)) overlay.releasePointerCapture(id); });
+          overlay.hidden = true;
+          $("toggle-input-pane").hidden = false;
+          allActions.hidden = true;
+          selectionActions.hidden = true;
+          selectionBox.hidden = true;
+          guide.hidden = true;
+          overlay.classList.remove("has-selection");
+          camera.setAttribute("aria-pressed", "false");
+          start = null;
+          selected = null;
+          pointerId = null;
+          captureTouches.clear();
+          touchNavigation = null;
+          suppressTouchSelection = false;
+          rightPan = null;
+          overlay.style.cursor = "";
+          captureSize = null;
+          selectionEnd = null;
+          updatePreviewPositionReadout();
+        };
+        const stagePoint = event => {
+          const bounds = stage.getBoundingClientRect();
+          return { x: Math.min(bounds.width, Math.max(0, event.clientX - bounds.left)), y: Math.min(bounds.height, Math.max(0, event.clientY - bounds.top)) };
+        };
+        const clearCaptureSelection = (keepPointerCapture = false) => {
+          cancelAutoClose();
+          selectionRevision += 1;
+          if (!keepPointerCapture && pointerId !== null && overlay.hasPointerCapture(pointerId)) overlay.releasePointerCapture(pointerId);
+          pointerId = null;
+          start = null;
+          selected = null;
+          selectionEnd = null;
+          selectionStatus.textContent = "";
+          selectionActions.hidden = true;
+          selectionBox.hidden = true;
+          guide.hidden = true;
+          overlay.classList.remove("has-selection");
+        };
+        const panCaptureMap = (dx, dy) => {
+          const screenDelta = previewCssDeltaToViewBoxDelta(dx, dy);
+          const delta = rotatePreviewPoint(screenDelta, { x: 0, y: 0 }, -previewRotationDeg);
+          previewPanX -= delta.x;
+          previewPanY -= delta.y;
+          applyPreviewZoom();
+        };
+        const touchGeometry = () => {
+          const [a, b] = [...captureTouches.values()];
+          return { midpoint: { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 }, distance: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) };
+        };
+        const showSelection = end => {
+          selected = { x: Math.min(start.x, end.x), y: Math.min(start.y, end.y), width: Math.abs(end.x - start.x), height: Math.abs(end.y - start.y) };
+          Object.assign(selectionBox.style, { left: `${selected.x}px`, top: `${selected.y}px`, width: `${selected.width}px`, height: `${selected.height}px` });
+          selectionBox.hidden = false;
+          overlay.classList.add("has-selection");
+        };
+        const positionSelectionActions = () => {
+          if (!selectionEnd || selectionActions.hidden) return;
+          const bounds = stage.getBoundingClientRect();
+          const actions = selectionActions.getBoundingClientRect();
+          const right = selectionEnd.x + 8;
+          const below = selectionEnd.y + 8;
+          const left = right + actions.width <= bounds.width ? right : Math.max(0, selectionEnd.x - actions.width - 8);
+          const top = below + actions.height <= bounds.height ? below : Math.max(0, selectionEnd.y - actions.height - 8);
+          Object.assign(selectionActions.style, { left: `${left}px`, top: `${top}px` });
         };
         camera.addEventListener("click", () => {
-          menu.hidden = !menu.hidden;
-          camera.setAttribute("aria-expanded", String(!menu.hidden));
+          if (!overlay.hidden) { closeCapture(); return; }
+          showPreviewMessage("");
+          overlay.hidden = false;
+          $("toggle-input-pane").hidden = true;
+          allActions.hidden = false;
+          const bounds = stage.getBoundingClientRect();
+          captureSize = { width: bounds.width, height: bounds.height };
+          $("preview-position-readout").hidden = true;
+          camera.setAttribute("aria-pressed", "true");
         });
-        $("preview-copy-png").addEventListener("click", async () => {
-          closeMenu();
+        overlay.addEventListener("pointerdown", event => {
+          event.stopPropagation();
+          if (event.pointerType === "touch") {
+            event.preventDefault();
+            captureTouches.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
+            overlay.setPointerCapture(event.pointerId);
+            if (captureTouches.size >= 2) {
+              clearCaptureSelection(true);
+              suppressTouchSelection = true;
+              touchNavigation = captureTouches.size === 2 ? touchGeometry() : null;
+              return;
+            }
+            if (suppressTouchSelection || rightPan) return;
+          } else if (event.pointerType === "mouse" && event.button === 2) {
+            if (captureTouches.size || rightPan) return;
+            event.preventDefault();
+            clearCaptureSelection();
+            rightPan = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            overlay.style.cursor = "grabbing";
+            overlay.setPointerCapture(event.pointerId);
+            return;
+          } else if (event.button !== 0 || captureTouches.size || rightPan) return;
+          if (pointerId !== null) return;
+          event.preventDefault();
+          cancelAutoClose();
+          selectionRevision += 1;
+          pointerId = event.pointerId;
+          start = stagePoint(event);
+          selected = null;
+          selectionEnd = null;
+          selectionStatus.textContent = "";
+          guide.hidden = true;
+          selectionActions.hidden = true;
+          overlay.setPointerCapture(pointerId);
+          showSelection(start);
+        });
+        overlay.addEventListener("pointermove", event => {
+          event.stopPropagation();
+          if (rightPan?.id === event.pointerId) {
+            event.preventDefault();
+            panCaptureMap(event.clientX - rightPan.x, event.clientY - rightPan.y);
+            rightPan.x = event.clientX;
+            rightPan.y = event.clientY;
+            return;
+          }
+          if (event.pointerType === "touch" && captureTouches.has(event.pointerId)) {
+            captureTouches.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
+            if (touchNavigation && captureTouches.size === 2) {
+              event.preventDefault();
+              const next = touchGeometry();
+              if (touchNavigation.distance > 0 && next.distance > 0) {
+                setPreviewZoom(previewZoom * next.distance / touchNavigation.distance, previewEventPoint(touchNavigation.midpoint));
+              }
+              panCaptureMap(next.midpoint.clientX - touchNavigation.midpoint.clientX, next.midpoint.clientY - touchNavigation.midpoint.clientY);
+              touchNavigation = next;
+              return;
+            }
+            if (suppressTouchSelection) return;
+          }
+          if (pointerId === null && !selected && event.pointerType === "mouse") {
+            const point = stagePoint(event);
+            guide.style.setProperty("--guide-x", `${point.x}px`);
+            guide.style.setProperty("--guide-y", `${point.y}px`);
+            guide.hidden = false;
+          }
+          if (event.pointerId !== pointerId || !start) return;
+          event.preventDefault();
+          showSelection(stagePoint(event));
+        });
+        overlay.addEventListener("pointerup", event => {
+          event.stopPropagation();
+          if (rightPan?.id === event.pointerId) {
+            rightPan = null;
+            overlay.style.cursor = "";
+            return;
+          }
+          if (event.pointerType === "touch" && captureTouches.has(event.pointerId)) {
+            captureTouches.delete(event.pointerId);
+            if (suppressTouchSelection) {
+              if (captureTouches.size < 2) touchNavigation = null;
+              if (captureTouches.size === 0) suppressTouchSelection = false;
+              return;
+            }
+          }
+          if (event.pointerId !== pointerId || !start) return;
+          const end = stagePoint(event);
+          showSelection(end);
+          pointerId = null;
+          start = null;
+          if (selected.width < 4 || selected.height < 4) {
+            selected = null;
+            selectionBox.hidden = true;
+            overlay.classList.remove("has-selection");
+            return;
+          }
+          selectionEnd = end;
+          selectionStatus.textContent = "Copying...";
+          retryCopy.hidden = true;
+          selectionActions.hidden = false;
+          positionSelectionActions();
+          copy({ ...selected }, true, selectionRevision);
+        });
+        overlay.addEventListener("pointerleave", () => { if (pointerId === null) guide.hidden = true; });
+        overlay.addEventListener("pointercancel", event => {
+          if (rightPan?.id === event.pointerId) { rightPan = null; overlay.style.cursor = ""; }
+          if (event.pointerType === "touch" && captureTouches.has(event.pointerId)) {
+            captureTouches.delete(event.pointerId);
+            touchNavigation = null;
+            if (captureTouches.size) suppressTouchSelection = true;
+            else suppressTouchSelection = false;
+          }
+          if (event.pointerId !== pointerId) return;
+          clearCaptureSelection(true);
+        });
+        overlay.addEventListener("contextmenu", event => event.preventDefault());
+        overlay.addEventListener("wheel", event => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (captureTouches.size || !event.deltaY) return;
+          clearCaptureSelection();
+          setPreviewZoom(previewZoom * (event.deltaY < 0 ? 1.2 : 1 / 1.2), previewEventPoint(event));
+        }, { passive: false });
+        new ResizeObserver(entries => {
+          if (!captureSize || overlay.hidden) return;
+          const rect = entries[0]?.contentRect;
+          if (rect && (Math.abs(rect.width - captureSize.width) > 1 || Math.abs(rect.height - captureSize.height) > 1)) closeCapture();
+        }).observe(stage);
+        document.addEventListener("keydown", event => { if (event.key === "Escape" && !overlay.hidden) closeCapture(); });
+        $("capture-cancel-all").addEventListener("click", closeCapture);
+        const scheduleAutoClose = revision => {
+          cancelAutoClose();
+          autoCloseTimer = setTimeout(() => {
+            autoCloseTimer = null;
+            if (!overlay.hidden && selected && revision === selectionRevision) closeCapture();
+          }, 3000);
+        };
+        const copy = async (selection, keepSelection = false, revision = selectionRevision) => {
           try {
             if (!navigator.clipboard?.write || typeof ClipboardItem === "undefined") throw new Error("Clipboard unavailable.");
-            const pngPromise = buildPreviewSnapshotBlob();
+            const pngPromise = buildPreviewSnapshotBlob(selection);
             await navigator.clipboard.write([new ClipboardItem({ "image/png": pngPromise })]);
-            message.textContent = "Preview PNG copied.";
+            if (keepSelection && (overlay.hidden || revision !== selectionRevision)) return;
+            if (keepSelection) {
+              retryCopy.hidden = true;
+              selectionStatus.textContent = "Copied";
+              positionSelectionActions();
+              scheduleAutoClose(revision);
+            } else {
+              closeCapture();
+              showPreviewMessage("Copied", true);
+            }
           } catch {
-            message.textContent = "Clipboard unavailable. Use Save PNG.";
+            if (keepSelection && (overlay.hidden || revision !== selectionRevision)) return;
+            if (keepSelection) {
+              retryCopy.hidden = false;
+              selectionStatus.textContent = "Copy failed";
+              positionSelectionActions();
+            } else showPreviewMessage("Clipboard unavailable. Use Save PNG.");
           }
-        });
-        $("preview-save-png").addEventListener("click", async () => {
-          closeMenu();
+        };
+        const save = async (selection, keepSelection = false, revision = selectionRevision) => {
+          if (keepSelection) cancelAutoClose();
           try {
-            const blob = await buildPreviewSnapshotBlob();
+            const blob = await buildPreviewSnapshotBlob(selection);
             downloadFile(new File([blob], previewSnapshotFilename(), { type: "image/png" }));
-            message.textContent = "Preview PNG download started.";
+            if (keepSelection && (overlay.hidden || revision !== selectionRevision)) return;
+            if (keepSelection) {
+              selectionStatus.textContent = "Saved";
+              positionSelectionActions();
+              scheduleAutoClose(revision);
+            } else {
+              closeCapture();
+              showPreviewMessage("Saved", true);
+            }
           } catch (error) {
-            message.textContent = `PNG failed: ${error.message}`;
+            if (keepSelection && (overlay.hidden || revision !== selectionRevision)) return;
+            if (keepSelection) {
+              selectionStatus.textContent = "Save failed";
+              selectionStatus.title = error.message;
+              positionSelectionActions();
+            } else showPreviewMessage(`PNG failed: ${error.message}`);
           }
-        });
+        };
+        $("preview-copy-png").addEventListener("click", () => copy(null));
+        $("preview-save-png").addEventListener("click", () => save(null));
+        retryCopy.addEventListener("click", () => { if (selected) copy({ ...selected }, true, selectionRevision); });
+        $("capture-save").addEventListener("click", () => { if (selected) save({ ...selected }, true, selectionRevision); });
       }
       bindPreviewSnapshotControls();
 
@@ -6422,7 +7256,6 @@
         const rotationHandle = $("preview-bearing-apply");
         const bearingInput = $("preview-bearing");
         const rotationIndicator = $("preview-rotation-indicator");
-        const message = $("preview-message");
         let drag = null;
         let indicatorDrag = null;
         const indicatorPointers = new Map();
@@ -6535,9 +7368,9 @@
           try {
             const trueBearing = resolvePreviewRotationBearing(bearingInput.value);
             setPreviewRotationTrue(trueBearing);
-            message.textContent = "";
+            showPreviewMessage("");
           } catch (error) {
-            message.textContent = error.message;
+            showPreviewMessage(error.message);
           }
         };
         compass.addEventListener("click", () => setPreviewRotationTrue(0));
@@ -6586,10 +7419,17 @@
         });
       }
       bindWorkspaceDivider();
-      $("toggle-input-pane").addEventListener("click", event => {
-        const hidden = $("workspace-layout").classList.toggle("input-hidden");
-        event.currentTarget.setAttribute("aria-label", hidden ? "Show controls" : "Hide controls");
-        event.currentTarget.title = hidden ? "Show controls" : "Hide controls";
+      function setInputPaneHidden(hidden) {
+        $("workspace-layout").classList.toggle("input-hidden", hidden);
+        const button = $("toggle-input-pane");
+        button.setAttribute("aria-expanded", String(!hidden));
+        button.setAttribute("aria-label", hidden ? "Show controls" : "Hide controls");
+        button.title = hidden ? "Show controls" : "Hide controls";
+        $("toggle-input-label").textContent = hidden ? "Show" : "Hide";
+        $("toggle-input-arrow").textContent = hidden ? "\u25b6" : "\u25c0";
+      }
+      $("toggle-input-pane").addEventListener("click", () => {
+        setInputPaneHidden(!$("workspace-layout").classList.contains("input-hidden"));
       });
       let previewResizeFrame = 0;
       let previewStageSize = "";

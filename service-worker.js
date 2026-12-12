@@ -1,4 +1,4 @@
-const CACHE_NAME = "tacticool-kml-v2.3.0";
+const CACHE_NAME = "tacticool-kml-v2.4.0";
 const APP_SHELL = [
   "./",
   "./index.html",

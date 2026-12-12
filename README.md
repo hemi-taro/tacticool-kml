@@ -1,4 +1,4 @@
-# Tacticool KML v2.3.0
+# Tacticool KML v2.4.0
 
 Stable release.
 
@@ -18,30 +18,30 @@ Bullseye基準のAxis、Mission Line、SAM Ring、Custom Point / Line / Areaを�
 
 ## Basic Use
 
+Settingsは画面上部の歯車ボタンから開きます。入力パネルを隠していても使用できます。
+
 1. SettingsでMagnetic VariationとDisplay formatを選択します。
 2. Bullseye座標を入力します。
 3. Axis、Mission Line、B/E Spider、SAM Ring、Custom Point / Line / Areaを追加します。
 4. Object Listで内容を確認し、必要に応じて並べ替えます。
 5. 必要ならMap LayersへKML / GeoJSONを参考表示として追加します。
-6. プレビューを確認して`Export KML`、`GeoJSON`、または`CSV`を押します。
+6. プレビューを確認して`KML`、`GeoJSON`、または`CSV`を押します。
 
-Object Listの並び順はプレビュー、KML出力、GeoJSON出力の順序へ反映されます。Import GeometryはKML、GeoJSONを読み込みます。
+Object Listの並び順はプレビュー、KML出力、GeoJSON出力の順序へ反映されます。ImportはKMLとGeoJSONを読み込みます。
 
 Map LayersはKML / GeoJSONをプレビューに重ねるだけの参考レイヤーです。Object Listには追加されず、編集・出力対象にもなりません。レイヤーごとに表示/非表示と削除ができます。iOSでも選択できるようにファイル選択は全ファイルを許可し、読み込み時に非対応ファイルを拒否します。
 
-Previewでは右クリックまたは長押しした座標からcoordinate popupやmeasure pointを作成できます。measure pointはドラッグで移動でき、連続ポイント間の方位・距離を表示します。`Snap`を有効にすると現在のDisplay formatに合わせて座標を丸め、`To Custom`でCustom Point / Line / Areaの下書きへコピーできます。Previewは回転、拡大縮小、2倍解像度のPNG copy/saveにも対応します。
+Previewでは右クリックまたは長押しした座標からcoordinate popupやmeasure pointを作成できます。measure pointはドラッグで移動でき、連続ポイント間の方位・距離を表示します。`Snap`を有効にすると現在のDisplay formatに合わせて座標を丸め、`To Custom`でCustom Point / Line / Areaの下書きへコピーできます。Previewは回転、拡大縮小、表示サイズの1.5倍の寸法でのPNG copy/saveにも対応します。PNGの範囲選択ボタンから、ドラッグした範囲を自動コピーでき、範囲またはPreview全体を保存できます。
+
+PNG範囲選択中は、ホイールでズーム、右ドラッグで移動できます。タッチ操作では、1本指で範囲を選択し、2本指で地図の移動とズームができます。地図操作を始めると選択枠は解除されます。
 
 Custom Point / Line / Areaでは、直接座標、B/E Bearing / Range、Arc、Boxからポイントを生成できます。1点はPoint、2点以上はLine、Close shape有効時はAreaとして追加されます。Line/Area作成時に各頂点を個別Pointとして同時生成できます。Arcは中心を直接座標またはAt B/Eで指定でき、ポイント数をAutoまたは3–181点のManualで設定できます。BoxはWidth/Depthの等分割または比率分割による内部線を追加できます。Box内部線の座標はObject List詳細とTable PNGで確認できます。
 
-Color欄は小さいネイティブカラーピッカーとプリセット色から選択できます。Object Listの一覧行では小さいLine color pickerのみを表示し、項目を展開すると名前、Line color preset、Fill color、Custom Line / AreaのOffset生成を操作できます。Object ListのTable操作では、選択したObjectのNameと座標だけをPNG表としてcopy/saveできます。詳細内で色を変更すると、一覧行とプレビューへ即時反映されます。
+Color欄は小さいネイティブカラーピッカーとプリセット色から選択できます。Object Listの一覧行では小さいLine color pickerのみを表示し、項目を展開すると名前、Line color preset、Fill color、Custom Line / AreaのOffset生成を操作できます。Object ListのTable操作では、選択したObjectのNameと座標だけをPNG表としてcopy/saveできます。複数列ではObject Listの順に上から下へ配置し、各Objectの表は分割しません。詳細内で色を変更すると、一覧行とプレビューへ即時反映されます。
 
 Axis、Mission Line、SAM Ring、Custom Point / Line / Areaは折りたたみ式です。各Addボタン横の下矢印でObject Listへ移動できます。Object Listで詳細が開いている時は右下の上矢印ですべて閉じられます。SAM RingとCustom Areaのpolygon fillは初期状態では無効です。ONにするとFill colorが表示されます。
 
-SAM Ringは`At B/E`を選択でき、名前を省略すると`SAM {中心座標}`になります。BoxとArcは生成時にNameが空なら`BOX {中心座標}`または`ARC {中心座標}`を自動入力します。Axisの既定名は`AXIS {方位/反方位} {B/E座標}`です。
-
-Settingsの`Coordinate precision`は、座標の表示と新しく生成するMission Line、Box、通常のCustom頂点の丸めを制御します。`Less`、`NML`、`Fine`から選択でき、既存Objectの座標値は変更しません。`Resolution`は緯度方向のおおよその刻み幅です。
-
-確定前のB/E、Axis、SAM Ring、Box、Arcはプレビュー上で調整できます。Object Listでは、地図上の表示切り替えと、削除やClear AllのUndoを利用できます。非表示はプレビューだけに適用され、出力には含まれます。
+SAM Ringは`At B/E`を選択でき、名前を省略すると`SAM {中心座標}`になります。BoxとArcは生成時にNameが空なら`BOX {中心座標}`または`ARC {中心座標}`を自動入力します。Axisの既定名は`AXIS {方位/反方位}`です。これらの短い名前やB/E表示では、入力されていない小数や分秒のゼロ埋めを省略します。内部計算とKML/GeoJSON出力の精度は維持します。
 
 ## Coordinate Input
 
@@ -60,6 +60,9 @@ B/E SpiderはBullseyeから指定範囲のラジアル線とrange ringsをまと
 
 Previewには軽量化したworld coastline、緯度経度グリッド、Scale barを背景表示します。起動時にはAIP High MOA、AIP Low MOA、AIP Range、AIP Temp AreaがMap Layersへ参照レイヤーとして追加されます。これは位置関係の目安であり、KML/GeoJSON exportには含まれません。
 
+PreviewではSpiderのradial・rangeとAxisのTickmarkにラベルを表示します。SettingsのLabel densityでAuto（重なりを自動調整）、All（画面内の全ラベル）、Offを選べ、各Objectの詳細でもShow labelsを切り替えられます。ラベルはPreviewとPNGのみに表示され、KML・GeoJSON・CSVには含まれません。
+
+SAM Ringと中心情報のあるArcには半径ラベルを表示します。ラベルは円周または弧に沿ってドラッグでき、Object詳細のReset labelで自動位置に戻せます。位置は表示中のみ保持され、書き出しデータには含まれません。
 
 CSV exportは、対応アプリで読み込める座標CSVを出力します。円やArcも点列として出力します。独立した線、ring、arc、polygon、Box内部線は空行で区切ります。LAT1/LON1は分が0の場合も`3500`、`12900`のように度+2桁分で出力します。
 
